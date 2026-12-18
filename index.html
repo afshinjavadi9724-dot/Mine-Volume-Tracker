@@ -509,6 +509,25 @@ figure a.dl{position:absolute;bottom:5px;left:5px;padding:0 7px;border-radius:9p
 .month-metric{min-width:0;padding:8px 10px;border:1px solid rgba(255,255,255,.06);border-radius:9px;background:rgba(0,0,0,.16)}
 .month-metric strong{display:block;overflow:hidden;color:#fff;font-size:.96rem;white-space:nowrap;text-overflow:ellipsis}
 .month-metric span{display:block;margin-top:1px;color:var(--dim);font-size:.68rem;line-height:1.5}
+.op-month-label{margin-top:9px;color:var(--dim);font-size:.68rem}
+.op-month-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+.op-month-counts>span{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;padding:5px 6px;border:1px solid rgba(255,255,255,.07);border-radius:8px;background:rgba(0,0,0,.15);color:#cbd5e1;font-size:.65rem}
+.op-month-counts b{color:#fff;font-size:.7rem;font-variant-numeric:tabular-nums}
+.op-dot{width:6px;height:6px;flex:none;border-radius:50%;display:inline-block;margin-left:3px}
+.op-panel{margin-top:14px;padding:14px;border:1px solid var(--edge);border-radius:13px;background:rgba(255,255,255,.035)}
+.op-panel h4{margin:0 0 10px;color:#fff;font-size:.82rem;font-weight:800}
+.op-panel-body{display:flex;align-items:center;justify-content:center;gap:18px}
+.op-chart{width:138px;height:138px;flex:none}
+.op-chart .op-track{fill:none;stroke:rgba(255,255,255,.09);stroke-width:15}
+.op-chart .op-slice{fill:none;stroke-width:15;transform:rotate(-90deg);transform-origin:60px 60px}
+.op-chart text{fill:#fff;text-anchor:middle;font-family:inherit}
+.op-chart .op-total{font-size:17px;font-weight:800}
+.op-chart .op-total-label{fill:var(--dim);font-size:8px}
+.op-legend{list-style:none;display:grid;grid-template-columns:1fr;gap:7px;flex:1;max-width:360px;margin:0;padding:0}
+.op-legend li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:rgba(0,0,0,.15);color:#dbe6f2;font-size:.78rem}
+.op-legend li b{color:#fff;font-size:.82rem;font-variant-numeric:tabular-nums}
+.op-legend .op-name{display:flex;align-items:center;gap:7px}
+@media(max-width:600px){.op-panel{padding:11px}.op-panel-body{gap:10px}.op-chart{width:112px;height:112px}.op-legend li{padding:7px 8px;font-size:.72rem}}
 .month-open{width:100%;margin-top:12px;padding:6px 10px;border:1px solid var(--edge);border-radius:999px;
  background:rgba(255,255,255,.06);box-shadow:none;color:#cfdae6;font-size:.74rem;font-weight:700}
 .month-open:hover{transform:translateY(-1px);border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.15);color:#fff}
@@ -567,6 +586,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const OPS=['Boulder','Line','Heel'];
+const OP_COLORS={Boulder:'#f5a524',Line:'#38bdf8',Heel:'#a78bfa'};
 const KN={b:'انفجاری',n:'غیرانفجاری'},KI={b:'💥',n:'⛰️'};
 const safe=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,50);
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
@@ -726,11 +746,12 @@ function folderView(){
 /* ---------- داشبورد: آمار کلی و ماهانه ---------- */
 function sumOf(list){
   const n=list.length,vol=list.reduce((a,j)=>a+(volNum(j)||0),0);
-  const novol=list.filter(j=>volNum(j)==null).length;
+  const novol=list.filter(j=>volNum(j)==null).length,ops={};
+  OPS.forEach(op=>{ops[op]=list.filter(j=>j.op===op).length});
   return{n,vol,novol,
     b:list.filter(j=>j.kind==='b').length,
     nn:list.filter(j=>j.kind==='n').length,
-    ph:list.reduce((a,j)=>a+cnt(j),0),
+    ph:list.reduce((a,j)=>a+cnt(j),0),ops,
     ok:list.filter(j=>j.s.i.file&&j.s.f.file).length};
 }
 const yearsOf=()=>[...new Set([
@@ -744,6 +765,21 @@ function dYear(){
 function dcBox(val,label,sub,acc){
   return `<div class="dc${acc?' acc':''}"><b>${val}</b><span>${label}</span>${sub?`<em>${sub}</em>`:''}</div>`;
 }
+function operationChart(counts){
+  const total=OPS.reduce((a,op)=>a+(counts[op]||0),0);let offset=0;
+  const slices=total?OPS.filter(op=>counts[op]>0).map(op=>{
+    const portion=counts[op]/total*100,start=offset;offset+=portion;
+    return `<circle class="op-slice" cx="60" cy="60" r="42" pathLength="100" stroke="${OP_COLORS[op]}" stroke-dasharray="${portion} ${100-portion}" stroke-dashoffset="${-start}"/>`;
+  }).join(''):'';
+  const label=OPS.map(op=>`${op} ${fmt(counts[op]||0)}`).join('، ');
+  return `<div class="op-panel"><h4>تفکیک فایل‌ها بر اساس نوع عملیات</h4><div class="op-panel-body">
+    <svg class="op-chart" viewBox="0 0 120 120" role="img" aria-label="تفکیک نوع عملیات: ${esc(label)}">
+      <circle class="op-track" cx="60" cy="60" r="42"/>${slices}
+      <text class="op-total" x="60" y="58">${fmt(total)}</text><text class="op-total-label" x="60" y="73">عملیات</text>
+    </svg>
+    <ul class="op-legend">${OPS.map(op=>`<li><span class="op-name"><i class="op-dot" style="background:${OP_COLORS[op]}"></i>${op}</span><b>${fmt(counts[op]||0)}</b></li>`).join('')}</ul>
+  </div></div>`;
+}
 function monthTable(y,per){
   const months=per.map((p,i)=>({p,i})).filter(({p})=>p.n);
   if(!months.length)return `<div class="dempty">برای این سال هنوز فایلی ثبت نشده است.</div>`;
@@ -754,6 +790,10 @@ function monthTable(y,per){
       <div class="month-metric"><strong>${p.vol?fmt(p.vol):'—'}</strong><span>حجم (m³)</span></div>
       <div class="month-metric"><strong>${fmt(p.b)} / ${fmt(p.nn)}</strong><span>انفجاری / غیرانفجاری</span></div>
       <div class="month-metric"><strong>${p.ph?fmt(p.ph):'—'}</strong><span>عکس و فیلم</span></div>
+    </div>
+    <div class="op-month-label">تفکیک عملیات</div>
+    <div class="op-month-counts" aria-label="تفکیک فایل‌ها بر اساس نوع عملیات">
+      ${OPS.map(op=>`<span><span class="op-name"><i class="op-dot" style="background:${OP_COLORS[op]}"></i>${op}</span><b>${fmt(p.ops[op]||0)}</b></span>`).join('')}
     </div>
     <button class="month-open" data-a="go" data-y="${y}" data-m="${i}" aria-label="نمایش داشبورد ${MN[i]} ${yfa(y)}">نمایش داشبورد ماهانه</button>
   </article>`).join('')+`</div>`;
@@ -819,7 +859,7 @@ function dashMonth(k,y,m){
     dcBox(fmt(cur.ph),'عکس و فیلم',`${fmt(cur.ok)} فایل با هر دو سطح`);
   return `<div class="box dsec"><div class="dtitle"><h3>جمع‌بندی ${ml} ${yfa(y)} — ${who}</h3>
 <span class="m">${L.length} فایل</span></div>
-<div class="msum">${box}</div></div>`+
+<div class="msum">${box}</div>${m==null?'':operationChart(cur.ops)}</div>`+
     (m==null?'':`<button class="dlm" data-a="dlmonth" data-y="${y}" data-m="${m}">⬇ دانلود یکجای همه‌ی فایل‌های ${MN[m]} (ZIP)</button><div class="dlmsp"></div>`);
 }
 
