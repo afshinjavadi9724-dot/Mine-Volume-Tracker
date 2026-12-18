@@ -205,8 +205,8 @@ section>h2:first-child, #main>h2{position:relative}
 /* ---- برگه‌ی Report ---- */
 #rep{position:fixed;inset:0;z-index:30;background:#0b0f14;overflow:auto;padding:18px;color:var(--txt)}
 #rep[hidden]{display:none}
-#rep .sh{max-width:800px;margin:0 auto;background:#fff;color:#12202c;border-radius:8px;padding:26px 30px;font-family:Tahoma,sans-serif;line-height:1.9}
-#rep h1{font-size:1.25rem;margin:0 0 2px;color:#0b2a3a}
+#rep .sh{max-width:800px;margin:0 auto;background:#fff;color:#12202c;border-radius:8px;padding:26px 30px;font-family:"B Zar",Tahoma,sans-serif;line-height:1.9}
+#rep h1{font-family:"B Titr","B Zar",Tahoma,sans-serif;font-size:1.25rem;margin:0 0 2px;color:#0b2a3a}
 #rep .sub{color:#5d6b63;font-size:.9rem;margin:0 0 14px}
 #rep .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #f5a524;padding-bottom:10px;margin-bottom:14px}
 #rep .k{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.92rem}
@@ -370,7 +370,7 @@ aside .bar button{flex:1;height:34px;padding:0 12px;font-size:.82rem}
 .cr button:hover{background:rgba(56,189,248,.12);color:#bae6fd;filter:none}
 .cr b{color:#fff}
 
-/* کاشی‌های پوشه و پاشنه */
+/* کاشی‌های پوشه و فایل */
 .fld{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin-top:12px}
 .it{position:relative;overflow:hidden;text-align:center;padding:20px 12px;border-radius:16px;font-weight:700;color:var(--txt);
  border:1px solid var(--edge);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.022));
@@ -512,6 +512,14 @@ figure a.dl{position:absolute;bottom:5px;left:5px;padding:0 7px;border-radius:9p
 .month-open{width:100%;margin-top:12px;padding:6px 10px;border:1px solid var(--edge);border-radius:999px;
  background:rgba(255,255,255,.06);box-shadow:none;color:#cfdae6;font-size:.74rem;font-weight:700}
 .month-open:hover{transform:translateY(-1px);border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.15);color:#fff}
+.year-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.year-tools input{width:110px}
+.year-tools button{padding:8px 14px}
+.year-card-actions{display:flex;gap:8px;margin-top:12px}
+.year-card-actions .month-open{flex:1;width:auto;margin-top:0}
+.year-delete{padding:7px 12px;border:1px solid rgba(248,113,113,.45);border-radius:999px;background:rgba(248,113,113,.09);
+ color:#ffb4b4;box-shadow:none;font-size:.74rem;font-weight:700;white-space:nowrap}
+.year-delete:hover{background:rgba(248,113,113,.17);border-color:rgba(248,113,113,.7);filter:none}
 .dlm{position:fixed;left:18px;bottom:18px;z-index:6;display:inline-flex;align-items:center;gap:8px;
  padding:12px 20px;border-radius:999px;font-size:.86rem;font-weight:800;color:#1b1206;
  background:linear-gradient(180deg,#f9b73f,#e08a12);border:1px solid rgba(245,165,36,.6);
@@ -690,26 +698,26 @@ function folderView(){
   if(!N.k){
     if(N.y!=null&&N.mi!=null){
       const L=monthJobs(+N.y,+N.mi),net=L.reduce((a,j)=>a+(volNum(j)||0),0);
-      return c+dashMonth(null,+N.y,+N.mi)+`<div class="bar"><span class="m">${L.length} پاشنه در کل انواع${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
+      return c+dashMonth(null,+N.y,+N.mi)+`<div class="bar"><span class="m">${L.length} فایل در کل انواع${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
         L.map(j=>F(`data-a="open" data-id="${j.id}"`,'📄',`${yfa(j.d||1)} ${MN[j.mi]} — ${esc(j.title||'بدون عنوان')}`,
           `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(j.op)}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
         (L.length?'':'<div class="m" style="margin-top:12px">این ماه خالی است.</div>');
     }
     if(N.y!=null&&N.mi==null)return c+yearView(+N.y);
-    return dashAll()+c+`<div class="fld">`+['b','n'].map(k=>F(`data-a="go" data-k="${k}"`,KI[k],KN[k],S.jobs.filter(j=>j.kind===k).length+' پاشنه')).join('')+'</div>';
+    return dashAll()+c+`<div class="fld">`+['b','n'].map(k=>F(`data-a="go" data-k="${k}"`,KI[k],KN[k],S.jobs.filter(j=>j.kind===k).length+' فایل')).join('')+'</div>';
   }
   if(N.y==null){
     const ys=Object.keys(T[N.k]).sort((a,b)=>b-a);
     return c+`<div class="bar"><input id="ny" type="number" value="${jal().year}" style="width:110px"><button class="alt" data-a="addy">+ پوشه‌ی سال</button></div><div class="fld">`+
-      ys.map(y=>F(`data-a="go" data-k="${N.k}" data-y="${y}"`,'📁',yfa(y),S.jobs.filter(j=>j.kind===N.k&&j.y==y).length+' پاشنه')).join('')+'</div>';
+      ys.map(y=>F(`data-a="go" data-k="${N.k}" data-y="${y}"`,'📁',yfa(y),S.jobs.filter(j=>j.kind===N.k&&j.y==y).length+' فایل')).join('')+'</div>';
   }
   if(N.mi==null){
     const ms=[...(T[N.k][N.y]||[])].sort((a,b)=>b-a);
     return c+dashMonth(N.k,N.y,null)+`<div class="bar"><select id="nm" style="width:140px">${MN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><button class="alt" data-a="addm">+ پوشه‌ی ماه</button></div><div class="fld">`+
-      ms.map(m=>F(`data-a="go" data-k="${N.k}" data-y="${N.y}" data-m="${m}"`,'📁',MN[m],recs(N.k,N.y,m).length+' پاشنه')).join('')+'</div>';
+      ms.map(m=>F(`data-a="go" data-k="${N.k}" data-y="${N.y}" data-m="${m}"`,'📁',MN[m],recs(N.k,N.y,m).length+' فایل')).join('')+'</div>';
   }
   const L=recs(N.k,N.y,N.mi),net=L.reduce((a,j)=>a+(volNum(j)||0),0);
-  return c+dashMonth(N.k,N.y,N.mi)+`<div class="bar"><span class="m">${L.length} پاشنه${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
+  return c+dashMonth(N.k,N.y,N.mi)+`<div class="bar"><span class="m">${L.length} فایل${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
     L.map(j=>F(`data-a="open" data-id="${j.id}"`,'📄',`${yfa(j.d||1)} ${MN[j.mi]} — ${esc(j.title||'بدون عنوان')}`,
       `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(j.op)}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
     (L.length?'':'<div class="m" style="margin-top:12px">این پوشه خالی است.</div>');
@@ -725,7 +733,9 @@ function sumOf(list){
     ph:list.reduce((a,j)=>a+cnt(j),0),
     ok:list.filter(j=>j.s.i.file&&j.s.f.file).length};
 }
-const yearsOf=()=>[...new Set(S.jobs.map(j=>+j.y).filter(Boolean))].sort((a,b)=>b-a);
+const yearsOf=()=>[...new Set([
+  ...S.jobs.map(j=>+j.y),...(S.years||[]).map(y=>+y),...(S.fold||[]).map(f=>+f.split('|')[1])
+].filter(y=>Number.isInteger(y)&&y>0))].sort((a,b)=>b-a);
 function dYear(){
   const ys=yearsOf();
   if(!ys.length)return jal().year;
@@ -736,11 +746,11 @@ function dcBox(val,label,sub,acc){
 }
 function monthTable(y,per){
   const months=per.map((p,i)=>({p,i})).filter(({p})=>p.n);
-  if(!months.length)return `<div class="dempty">برای این سال هنوز پاشنه‌ای ثبت نشده است.</div>`;
+  if(!months.length)return `<div class="dempty">برای این سال هنوز فایلی ثبت نشده است.</div>`;
   return `<div class="month-grid">`+months.map(({p,i})=>`<article class="month-card">
     <div class="month-card-top"><h4>${MN[i]}</h4><span class="month-year">${yfa(y)}</span></div>
     <div class="month-card-metrics">
-      <div class="month-metric"><strong>${fmt(p.n)}</strong><span>پاشنه ثبت‌شده</span></div>
+      <div class="month-metric"><strong>${fmt(p.n)}</strong><span>فایل ثبت‌شده</span></div>
       <div class="month-metric"><strong>${p.vol?fmt(p.vol):'—'}</strong><span>حجم (m³)</span></div>
       <div class="month-metric"><strong>${fmt(p.b)} / ${fmt(p.nn)}</strong><span>انفجاری / غیرانفجاری</span></div>
       <div class="month-metric"><strong>${p.ph?fmt(p.ph):'—'}</strong><span>عکس و فیلم</span></div>
@@ -750,34 +760,50 @@ function monthTable(y,per){
 }
 function dashAll(){
   const ys=yearsOf(),all=sumOf(S.jobs),files=S.jobs.reduce((a,j)=>a+j.media.length,0);
-  const box=dcBox(fmt(all.n),'پاشنه ثبت‌شده',`${fmt(all.b)} انفجاری — ${fmt(all.nn)} غیرانفجاری`,'1')+
-    dcBox(all.vol?fmt(all.vol):'—','جمع حجم ثبت‌شده m³',all.novol?`${fmt(all.novol)} پاشنه بدون حجم`:'همه‌ی پاشنه‌ها حجم دارند')+
-    dcBox(fmt(files),'فایل ثبت‌شده',`${fmt(all.ph)} عکس و فیلم`)+
-    dcBox(all.n?Math.round(all.ok/all.n*100)+'%':'—','پاشنه‌های کامل',`${fmt(all.ok)} از ${fmt(all.n)} دو سطح دارند`);
+  const box=dcBox(fmt(all.n),'فایل ثبت‌شده',`${fmt(all.b)} انفجاری — ${fmt(all.nn)} غیرانفجاری`,'1')+
+    dcBox(all.vol?fmt(all.vol):'—','جمع حجم ثبت‌شده m³',all.novol?`${fmt(all.novol)} فایل بدون حجم`:'همه‌ی فایل‌ها حجم دارند')+
+    dcBox(fmt(files),'فایل‌های پیوست',`${fmt(all.ph)} عکس و فیلم`)+
+    dcBox(all.n?Math.round(all.ok/all.n*100)+'%':'—','فایل‌های کامل',`${fmt(all.ok)} از ${fmt(all.n)} دو سطح دارند`);
   return `<div class="box dsec"><div class="dtitle"><h3>داشبورد کلی</h3></div>
 <div class="msum">${box}</div>
-<div class="dtitle" style="margin-top:18px"><h3>سال‌ها</h3><span class="m">روی سال بزن تا ماه‌ها را ببینی</span></div>
+<div class="dtitle" style="margin-top:18px"><h3>سال‌ها</h3></div>
+<div class="bar year-tools"><input id="newYear" type="number" min="1380" max="1500" value="${jal().year}" aria-label="سال جدید">
+<button class="alt" data-a="addyear">+ افزودن سال</button></div>
 ${ys.length?`<div class="month-grid">`+ys.map(y=>{
   const L=S.jobs.filter(j=>+j.y===y),p=sumOf(L),f=L.reduce((a,j)=>a+j.media.length,0);
   return `<article class="month-card">
-    <div class="month-card-top"><h4>${yfa(y)}</h4><span class="month-year">${fmt(p.n)} پاشنه</span></div>
+    <div class="month-card-top"><h4>${yfa(y)}</h4><span class="month-year">${fmt(p.n)} فایل</span></div>
     <div class="month-card-metrics">
-      <div class="month-metric"><strong>${fmt(p.n)}</strong><span>پاشنه ثبت‌شده</span></div>
+      <div class="month-metric"><strong>${fmt(p.n)}</strong><span>فایل ثبت‌شده</span></div>
       <div class="month-metric"><strong>${p.vol?fmt(p.vol):'—'}</strong><span>حجم (m³)</span></div>
-      <div class="month-metric"><strong>${fmt(f)}</strong><span>فایل ثبت‌شده</span></div>
+      <div class="month-metric"><strong>${fmt(f)}</strong><span>فایل‌های پیوست</span></div>
       <div class="month-metric"><strong>${fmt(p.b)} / ${fmt(p.nn)}</strong><span>انفجاری / غیرانفجاری</span></div>
     </div>
-    <button class="month-open" data-a="go" data-y="${y}" aria-label="نمایش ماه‌های ${yfa(y)}">نمایش ماه‌های ${yfa(y)}</button>
+    <div class="year-card-actions"><button class="month-open" data-a="go" data-y="${y}" aria-label="نمایش ماه‌های ${yfa(y)}">نمایش ماه‌های ${yfa(y)}</button>
+    <button class="year-delete" data-a="delyear" data-y="${y}" aria-label="حذف سال ${yfa(y)}">حذف سال</button></div>
   </article>`;
-}).join('')+`</div>`:`<div class="dempty">هنوز پاشنه‌ای ثبت نشده است.</div>`}</div>`;
+}).join('')+`</div>`:`<div class="dempty">هنوز فایلی ثبت نشده است.</div>`}</div>`;
 }
 function yearView(y){
   const L=S.jobs.filter(j=>+j.y===y),p=sumOf(L),files=L.reduce((a,j)=>a+j.media.length,0);
   const per=MN.map((_,i)=>sumOf(L.filter(j=>+j.mi===i)));
   return `<div class="box dsec"><div class="dtitle"><h3>سال ${yfa(y)}</h3>
-<span class="m">${fmt(p.n)} پاشنه — ${fmt(files)} فایل${p.vol?' — '+fmt(p.vol)+' m³':''}</span></div>
+<span class="m">${fmt(p.n)} فایل — ${fmt(files)} فایل پیوست${p.vol?' — '+fmt(p.vol)+' m³':''}</span></div>
 <div class="dtitle" style="margin-top:14px"><h3>ماه‌های ${yfa(y)}</h3></div>
 ${monthTable(y,per)}</div>`;
+}
+async function deleteYear(y){
+  const list=S.jobs.filter(j=>+j.y===y),ids=new Set(list.map(j=>j.id));
+  if(!confirm(`سال ${y} و ${list.length} فایل ثبت‌شده و پیوست‌هایشان از برنامه حذف شوند؟ این کار قابل بازگشت نیست. نسخه‌های ذخیره‌شده در پوشه‌ی دیسک پاک نمی‌شوند.`))return;
+  try{await tx('media','readwrite',o=>list.forEach(j=>(j.media||[]).forEach(m=>o.delete(m.id))))}
+  catch(e){alert('حذف فایل‌های پیوست انجام نشد: '+e.message);return}
+  S.jobs=S.jobs.filter(j=>+j.y!==y);
+  S.fold=(S.fold||[]).filter(f=>+f.split('|')[1]!==y);
+  S.years=(S.years||[]).filter(v=>+v!==y);
+  if(ids.has(S.cur))S.cur=null;
+  if(S.nav&&+S.nav.y===y)S.nav={k:null,y:null,mi:null};
+  if(+S.dashY===y)S.dashY=null;
+  await save();render();
 }
 function dashMonth(k,y,m){
   const recsOf=(kk,yy,mm)=>(kk?S.jobs.filter(j=>j.kind===kk&&j.y==yy):S.jobs.filter(j=>+j.y===yy)).filter(j=>mm==null||+j.mi===mm).sort((a,b)=>(a.d||0)-(b.d||0));
@@ -785,14 +811,14 @@ function dashMonth(k,y,m){
   const pm=+m-1>=0?+m-1:11, py=+m-1>=0?y:y-1;
   const prev=sumOf(recsOf(k,py,pm));
   const d=m!=null&&cur.vol&&prev.vol?Math.round((cur.vol-prev.vol)/prev.vol*100):null;
-  const who=k?KN[k]:'همه‌ی پاشنه‌ها';
+  const who=k?KN[k]:'همه‌ی فایل‌ها';
   const ml=m==null?'همه‌ی ماه‌ها':MN[m];
-  const box=dcBox(fmt(cur.n),'پاشنه در این ماه',`${fmt(cur.b)} انفجاری — ${fmt(cur.nn)} غیرانفجاری`,'1')+
+  const box=dcBox(fmt(cur.n),'فایل در این ماه',`${fmt(cur.b)} انفجاری — ${fmt(cur.nn)} غیرانفجاری`,'1')+
     dcBox(cur.vol?fmt(cur.vol):'—','حجم این ماه m³',
-      d==null?(cur.novol?`${fmt(cur.novol)} پاشنه بدون حجم`:'—'):`<span class="delta ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</span> نسبت به ماه قبل`)+
-    dcBox(fmt(cur.ph),'عکس و فیلم',`${fmt(cur.ok)} پاشنه با هر دو سطح`);
+      d==null?(cur.novol?`${fmt(cur.novol)} فایل بدون حجم`:'—'):`<span class="delta ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</span> نسبت به ماه قبل`)+
+    dcBox(fmt(cur.ph),'عکس و فیلم',`${fmt(cur.ok)} فایل با هر دو سطح`);
   return `<div class="box dsec"><div class="dtitle"><h3>جمع‌بندی ${ml} ${yfa(y)} — ${who}</h3>
-<span class="m">${L.length} پاشنه</span></div>
+<span class="m">${L.length} فایل</span></div>
 <div class="msum">${box}</div></div>`+
     (m==null?'':`<button class="dlm" data-a="dlmonth" data-y="${y}" data-m="${m}">⬇ دانلود یکجای همه‌ی فایل‌های ${MN[m]} (ZIP)</button><div class="dlmsp"></div>`);
 }
@@ -816,9 +842,9 @@ function render(){
   side();const j=J(),m=$('main');
   if(!j){m.innerHTML=hdr()+folderView();return}
   m.innerHTML=hdr()+crumbs()+`<div class="box"><h2>وارد کردن اطلاعات</h2><div class="g2">
-<div><label>نام / شماره‌ی پاشنه</label><input data-f="title" value="${esc(j.title)}"></div>
+<div><label>نام / شماره‌ی فایل</label><input data-f="title" value="${esc(j.title)}"></div>
 <div><label>نوع عملیات</label><select data-f="op">${OPS.map(o=>`<option${o===j.op?' selected':''}>${o}</option>`).join('')}</select></div>
-<div><label>نوع پاشنه</label><select data-f="kind"><option value="b"${j.kind==='b'?' selected':''}>💥 انفجاری</option><option value="n"${j.kind==='n'?' selected':''}>⛰️ غیرانفجاری</option></select></div>
+<div><label>نوع فایل</label><select data-f="kind"><option value="b"${j.kind==='b'?' selected':''}>💥 انفجاری</option><option value="n"${j.kind==='n'?' selected':''}>⛰️ غیرانفجاری</option></select></div>
 <div><label>سال (شمسی)</label><input type="number" data-f="y" value="${j.y}" min="1380" max="1500"></div>
 <div><label>ماه</label><select data-f="mi">${MN.map((n,i)=>`<option value="${i}"${i===j.mi?' selected':''}>${n}</option>`).join('')}</select></div>
 <div><label>روز</label><input type="number" data-f="d" value="${j.d||1}" min="1" max="31"></div>
@@ -897,12 +923,12 @@ async function makeZip(files){
 }
 function infoText(j){
   const sf=k=>{const s=j.s[k],ms=j.media.filter(m=>m.k===k&&m.role!=='pts');return `تاریخ برداشت: ${s.date||'-'}\r\nفایل برداشتی: ${s.file||'-'}\r\nتعداد نقطه: ${s.pts.length} — تعداد خط: ${s.lines.length}\r\nتعداد عکس و فیلم: ${ms.length}`};
-  return ['اطلاعات پاشنه‌ی برداشتی','',`معدن: ${S.mine}`,`نام پاشنه: ${j.title}`,`نوع پاشنه: ${KN[j.kind]}`,`نوع عملیات: ${j.op||'-'}`,`تاریخ: ${j.y}/${j.mi+1}/${j.d||1}`,`پله: ${j.place}`,`پیمانکار: ${j.client}`,`توضیحات: ${j.note}`,'',
+  return ['اطلاعات فایل برداشتی','',`معدن: ${S.mine}`,`نام فایل: ${j.title}`,`نوع فایل: ${KN[j.kind]}`,`نوع عملیات: ${j.op||'-'}`,`تاریخ: ${j.y}/${j.mi+1}/${j.d||1}`,`پله: ${j.place}`,`پیمانکار: ${j.client}`,`توضیحات: ${j.note}`,'',
     '--- سطح اولیه ---',sf('i'),'','--- سطح نهایی ---',sf('f'),'',
     '--- حجم ---',`حجم محاسبه‌شده: ${j.vol?j.vol+' m3':'ثبت نشده'}`].join('\r\n');
 }
 async function dlAll(){
-  const j=J(),m0=$('dlmsg'),files=[],used=new Set(),root=safe(j.title||'پاشنه');
+  const j=J(),m0=$('dlmsg'),files=[],used=new Set(),root=safe(j.title||'فایل');
   m0.textContent='در حال ساخت فایل…';
   try{
     for(const m of j.media){
@@ -911,7 +937,7 @@ async function dlAll(){
       const dir=m.k==='i'?'سطح_اولیه':'سطح_نهایی';let n=m.name,i=1;
       while(used.has(dir+'/'+n))n=(++i)+'_'+m.name;used.add(dir+'/'+n);files.push({name:root+'/'+dir+'/'+n,blob:b});
     }
-    files.unshift({name:root+'/اطلاعات_پاشنه.txt',blob:new Blob(['\ufeff'+infoText(j)],{type:'text/plain'})});
+    files.unshift({name:root+'/اطلاعات_فایل.txt',blob:new Blob(['\ufeff'+infoText(j)],{type:'text/plain'})});
     const z=await makeZip(files),a=document.createElement('a');
     a.href=URL.createObjectURL(z);a.download=`${root}_${j.y}-${String(j.mi+1).padStart(2,'0')}-${String(j.d||1).padStart(2,'0')}.zip`;a.click();
     m0.textContent='فایل zip ساخته شد ('+files.length+' فایل).';
@@ -921,14 +947,14 @@ async function dlAll(){
 async function dlMonth(y,m){
   const btn=document.querySelector('[data-a="dlmonth"]'),lbl=btn?btn.textContent:'';
   const L=S.jobs.filter(j=>+j.y===y&&+j.mi===m).sort((a,b)=>(a.d||0)-(b.d||0));
-  if(!L.length){alert('برای این ماه پاشنه‌ای ثبت نشده است.');return}
+  if(!L.length){alert('برای این ماه فایلی ثبت نشده است.');return}
   if(btn){btn.disabled=true;btn.textContent='در حال ساخت ZIP…'}
   const files=[],used=new Set(),root=`${MN[m]}_${yfa(y)}`,infos=[];
   let n=0;
   try{
     for(const j of L){
-      const base=root+'/'+safe(j.title||'پاشنه');
-      infos.push({name:base+'/اطلاعات_پاشنه.txt',blob:new Blob(['\ufeff'+infoText(j)],{type:'text/plain'})});
+      const base=root+'/'+safe(j.title||'فایل');
+      infos.push({name:base+'/اطلاعات_فایل.txt',blob:new Blob(['\ufeff'+infoText(j)],{type:'text/plain'})});
       for(const md of j.media){
         const b=await tx('media','readonly',o=>o.get(md.id));if(!b)continue;
         const dir=md.k==='i'?'سطح_اولیه':'سطح_نهایی';let name=md.name,i=1;
@@ -957,9 +983,9 @@ ${ms.length?`<div class="ph">${ms.slice(0,6).map(m=>`<img src="${U[m.id]}" alt="
   const photos=j.media.filter(m=>m.role!=='pts'&&m.type.startsWith('image'));
   const vids=j.media.filter(m=>m.role!=='pts'&&m.type.startsWith('video'));
   $('repbody').innerHTML=`
-<div class="hd"><div><h1>گزارش برداشت و حجم پاشنه</h1><p class="sub">${esc(S.mine)} — نقشه‌برداری معدن سریدون</p></div>
+<div class="hd"><div><h1>گزارش برداشت و حجم فایل</h1><p class="sub">${esc(S.mine)} — نقشه‌برداری معدن سریدون</p></div>
 <div style="text-align:left;font-size:.85rem;color:#5d6b63" dir="ltr">${today()}</div></div>
-<table>${row('نام / شماره‌ی پاشنه',j.title)}${row('نوع پاشنه',KN[j.kind])}${row('نوع عملیات',j.op)}${row('تاریخ',`${j.y}/${j.mi+1}/${j.d||1}`)}${row('پله',j.place)}${row('پیمانکار',j.client)}${row('توضیحات',j.note)}${row('حجم محاسبه‌شده',volNum(j)!=null?fmt(volNum(j))+' متر مکعب':'ثبت نشده')}</table>
+<table>${row('نام / شماره‌ی فایل',j.title)}${row('نوع فایل',KN[j.kind])}${row('نوع عملیات',j.op)}${row('تاریخ',`${j.y}/${j.mi+1}/${j.d||1}`)}${row('پله',j.place)}${row('پیمانکار',j.client)}${row('توضیحات',j.note)}${row('حجم محاسبه‌شده',volNum(j)!=null?fmt(volNum(j))+' متر مکعب':'ثبت نشده')}</table>
 <h3 style="margin:16px 0 4px;color:#0b2a3a;font-size:1rem">سطح اولیه (قبل از عملیات)</h3>${st('i')}
 <h3 style="margin:16px 0 4px;color:#0b2a3a;font-size:1rem">سطح نهایی (بعد از عملیات)</h3>${st('f')}
 <p class="sub" style="margin-top:14px">تعداد عکس: ${photos.length} — تعداد فیلم: ${vids.length} — مجموع فایل‌های پیوست: ${cnt(j)}</p>
@@ -1000,7 +1026,7 @@ const syncJob=j=>{sy=sy.then(async()=>{
   if(!DIR||!j)return;
   try{
     if(await DIR.queryPermission({mode:'readwrite'})!=='granted'){setSt('برای ذخیره در پوشه «تغییر پوشه» را بزنید');return}
-    j.dir=j.dir||`${j.kind==='b'?'انفجاری':'غیرانفجاری'}/${j.y}-${String(j.mi+1).padStart(2,'0')}_${MN[j.mi]}/${String(j.d||1).padStart(2,'0')}_${safe(j.title||'پاشنه')}_${j.id}`;
+    j.dir=j.dir||`${j.kind==='b'?'انفجاری':'غیرانفجاری'}/${j.y}-${String(j.mi+1).padStart(2,'0')}_${MN[j.mi]}/${String(j.d||1).padStart(2,'0')}_${safe(j.title||'فایل')}_${j.id}`;
     for(const m of j.media)if(!m.synced){const b=await tx('media','readonly',o=>o.get(m.id));if(b){await wr(await dirOf(j,m.k),fileOf(m),b);m.synced=true}}
     await wr(await dirOf(j),'job.json',new Blob([JSON.stringify(j)],{type:'application/json'}));
     setSt('ذخیره در پوشه: '+DIR.name+' — '+new Date().toLocaleTimeString('en-GB'));
@@ -1032,7 +1058,7 @@ async function restore(){
     for await(const[,h]of d.entries())if(h.kind==='directory')await walk(h,path?path+'/'+h.name:h.name);
   }
   try{await walk(DIR,'')}catch(e){setSt('خطا در بازیابی: '+e.message);return}
-  S.cur=null;await save();setSt(n+' پاشنه از پوشه بازیابی شد.');render();
+  S.cur=null;await save();setSt(n+' فایل از پوشه بازیابی شد.');render();
 }
 
 /* ---------- عملیات ---------- */
@@ -1068,6 +1094,15 @@ document.addEventListener('click',async e=>{
   else if(a==='open')openJob(d.id);
   else if(a==='go'){S.cur=null;S.nav={k:d.k||null,y:d.y!==undefined?+d.y:null,mi:d.m!==undefined?+d.m:null};save();render()}
   else if(a==='dy'){S.dashY=+d.y;render()}
+  else if(a==='addyear'){
+    const y=Number($('newYear')?.value);
+    if(!Number.isInteger(y)||y<1380||y>1500){alert('لطفاً یک سال معتبر بین ۱۳۸۰ تا ۱۵۰۰ وارد کنید.');return}
+    S.years=S.years||[];if(!S.years.some(v=>+v===y))S.years.push(y);
+    S.fold=S.fold||[];
+    ['b','n'].forEach(k=>{const f=`${k}|${y}|`;if(!S.fold.includes(f))S.fold.push(f)});
+    S.nav={k:null,y,mi:null};S.dashY=y;await save();render();
+  }
+  else if(a==='delyear')await deleteYear(+d.y);
   else if(a==='addy'||a==='addm'){
     const N=S.nav||{},y=a==='addy'?+$('ny').value:N.y;if(!y)return;
     const mi=a==='addm'?+$('nm').value:null;
@@ -1094,7 +1129,7 @@ document.addEventListener('click',async e=>{
   else if(a==='v3d'){VW.pitch=.9;VW.yaw=-.6;VW.zoom=1;drawView()}
   else if(a==='vspin'){VW.spin=!VW.spin;if(VW.spin)spinLoop()}
   else if(a==='vclose'){VW.spin=false;$('vw').hidden=true}
-  else if(a==='del'&&confirm('این پاشنه و همه‌ی عکس و فیلم‌هایش از برنامه حذف شود؟ (پوشه‌ی روی دیسک پاک نمی‌شود)')){
+  else if(a==='del'&&confirm('این فایل و همه‌ی عکس و فیلم‌هایش از برنامه حذف شود؟ (پوشه‌ی روی دیسک پاک نمی‌شود)')){
     j.media.forEach(m=>tx('media','readwrite',s=>s.delete(m.id)).catch(()=>{}));
     S.jobs=S.jobs.filter(x=>x!==j);S.cur=null;save();render();
   }
