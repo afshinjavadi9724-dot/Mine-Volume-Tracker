@@ -695,6 +695,7 @@ function folderView(){
           `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(j.op)}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
         (L.length?'':'<div class="m" style="margin-top:12px">این ماه خالی است.</div>');
     }
+    if(N.y!=null&&N.mi==null)return c+yearView(+N.y);
     return dashAll()+c+`<div class="fld">`+['b','n'].map(k=>F(`data-a="go" data-k="${k}"`,KI[k],KN[k],S.jobs.filter(j=>j.kind===k).length+' پاشنه')).join('')+'</div>';
   }
   if(N.y==null){
@@ -748,10 +749,34 @@ function monthTable(y,per){
   </article>`).join('')+`</div>`;
 }
 function dashAll(){
-  const ys=yearsOf(),y=dYear(),per=MN.map((_,i)=>sumOf(S.jobs.filter(j=>+j.y===y&&+j.mi===i)));
-  return `<div class="box dsec"><div class="dtitle"><h3>داشبورد کلی</h3>
-<div class="yrs">${ys.length?ys.map(v=>`<button class="${v===y?'on':''}" data-a="dy" data-y="${v}">${yfa(v)}</button>`).join(''):`<span class="m">${yfa(y)}</span>`}</div></div>
-<div class="dtitle" style="margin-top:18px"><h3>آمار تفکیکی ماه‌ها — ${yfa(y)}</h3></div>
+  const ys=yearsOf(),all=sumOf(S.jobs),files=S.jobs.reduce((a,j)=>a+j.media.length,0);
+  const box=dcBox(fmt(all.n),'پاشنه ثبت‌شده',`${fmt(all.b)} انفجاری — ${fmt(all.nn)} غیرانفجاری`,'1')+
+    dcBox(all.vol?fmt(all.vol):'—','جمع حجم ثبت‌شده m³',all.novol?`${fmt(all.novol)} پاشنه بدون حجم`:'همه‌ی پاشنه‌ها حجم دارند')+
+    dcBox(fmt(files),'فایل ثبت‌شده',`${fmt(all.ph)} عکس و فیلم`)+
+    dcBox(all.n?Math.round(all.ok/all.n*100)+'%':'—','پاشنه‌های کامل',`${fmt(all.ok)} از ${fmt(all.n)} دو سطح دارند`);
+  return `<div class="box dsec"><div class="dtitle"><h3>داشبورد کلی</h3></div>
+<div class="msum">${box}</div>
+<div class="dtitle" style="margin-top:18px"><h3>سال‌ها</h3><span class="m">روی سال بزن تا ماه‌ها را ببینی</span></div>
+${ys.length?`<div class="month-grid">`+ys.map(y=>{
+  const L=S.jobs.filter(j=>+j.y===y),p=sumOf(L),f=L.reduce((a,j)=>a+j.media.length,0);
+  return `<article class="month-card">
+    <div class="month-card-top"><h4>${yfa(y)}</h4><span class="month-year">${fmt(p.n)} پاشنه</span></div>
+    <div class="month-card-metrics">
+      <div class="month-metric"><strong>${fmt(p.n)}</strong><span>پاشنه ثبت‌شده</span></div>
+      <div class="month-metric"><strong>${p.vol?fmt(p.vol):'—'}</strong><span>حجم (m³)</span></div>
+      <div class="month-metric"><strong>${fmt(f)}</strong><span>فایل ثبت‌شده</span></div>
+      <div class="month-metric"><strong>${fmt(p.b)} / ${fmt(p.nn)}</strong><span>انفجاری / غیرانفجاری</span></div>
+    </div>
+    <button class="month-open" data-a="go" data-y="${y}" aria-label="نمایش ماه‌های ${yfa(y)}">نمایش ماه‌های ${yfa(y)}</button>
+  </article>`;
+}).join('')+`</div>`:`<div class="dempty">هنوز پاشنه‌ای ثبت نشده است.</div>`}</div>`;
+}
+function yearView(y){
+  const L=S.jobs.filter(j=>+j.y===y),p=sumOf(L),files=L.reduce((a,j)=>a+j.media.length,0);
+  const per=MN.map((_,i)=>sumOf(L.filter(j=>+j.mi===i)));
+  return `<div class="box dsec"><div class="dtitle"><h3>سال ${yfa(y)}</h3>
+<span class="m">${fmt(p.n)} پاشنه — ${fmt(files)} فایل${p.vol?' — '+fmt(p.vol)+' m³':''}</span></div>
+<div class="dtitle" style="margin-top:14px"><h3>ماه‌های ${yfa(y)}</h3></div>
 ${monthTable(y,per)}</div>`;
 }
 function dashMonth(k,y,m){
