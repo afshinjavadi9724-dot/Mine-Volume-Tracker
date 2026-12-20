@@ -590,8 +590,9 @@ figure a.dl{position:absolute;bottom:5px;left:5px;padding:0 7px;border-radius:9p
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-const OPS=['Boulder','Line','Heel'];
-const OP_COLORS={Boulder:'#fb7185',Line:'#22d3ee',Heel:'#a3e635'};
+const OPS=['Boulder','Line','Bench Heel'];
+const opLabel=o=>o==='Heel'?'Bench Heel':o||'';
+const OP_COLORS={Boulder:'#fb7185',Line:'#22d3ee','Bench Heel':'#a3e635'};
 const KN={b:'انفجاری',n:'غیرانفجاری'},KI={b:'💥',n:'⛰️'};
 const safe=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,50);
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
@@ -603,6 +604,7 @@ const today=()=>{const t=jal();return t.year+'/'+String(t.month).padStart(2,'0')
 let S={jobs:[],cur:null,nav:{},fold:[],mine:'معدن شماره 2 سریدون',op:'Boulder',dashY:null};
 let DB=null,DIR=null,ST='',tm=null,sy=Promise.resolve();
 const U={};
+const fixOps=()=>{let c=false;if(S.op==='Heel'){S.op='Bench Heel';c=true}for(const j of S.jobs||[])if(j.op==='Heel'){j.op='Bench Heel';c=true}return c};
 const J=()=>S.jobs.find(j=>j.id===S.cur);
 const volNum=j=>{const v=parseFloat(String(j.vol??'').replace(/,/g,''));return isNaN(v)?null:v};
 
@@ -677,7 +679,7 @@ function tree(){
 const recs=(k,y,m)=>S.jobs.filter(j=>j.kind===k&&j.y==y&&j.mi==m).sort((a,b)=>(a.d||0)-(b.d||0));
 const cnt=j=>j.media.filter(m=>m.role!=='pts').length;
 const addBtn=()=>`<button data-a="new" class="addb"><span class="plus">+</span>افزودن</button>`;
-const opSel=()=>`<label class="opl">نوع عملیات <select data-g="op">${OPS.map(o=>`<option${o===S.op?' selected':''}>${o}</option>`).join('')}</select></label>`;
+const opSel=()=>`<label class="opl">نوع عملیات <select data-g="op">${OPS.map(o=>`<option value="${o}"${o===S.op?' selected':''}>${opLabel(o)}</option>`).join('')}</select></label>`;
 
 function sideTree(){
   const T=tree(),N=S.nav||{},B=(cls,on,attrs,txt)=>`<button class="job ${cls} ${on?'on':''}" ${attrs}>${txt}</button>`;
@@ -725,7 +727,7 @@ function folderView(){
       const L=monthJobs(+N.y,+N.mi),net=L.reduce((a,j)=>a+(volNum(j)||0),0);
       return c+dashMonth(null,+N.y,+N.mi)+`<div class="bar"><span class="m">${L.length} فایل در کل انواع${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
         L.map(j=>F(`data-a="open" data-id="${j.id}"`,'📄',`${yfa(j.d||1)} ${MN[j.mi]} — ${esc(j.title||'بدون عنوان')}`,
-          `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(j.op)}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
+          `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(opLabel(j.op))}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
         (L.length?'':'<div class="m" style="margin-top:12px">این ماه خالی است.</div>');
     }
     if(N.y!=null&&N.mi==null)return c+yearView(+N.y);
@@ -744,7 +746,7 @@ function folderView(){
   const L=recs(N.k,N.y,N.mi),net=L.reduce((a,j)=>a+(volNum(j)||0),0);
   return c+dashMonth(N.k,N.y,N.mi)+`<div class="bar"><span class="m">${L.length} فایل${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
     L.map(j=>F(`data-a="open" data-id="${j.id}"`,'📄',`${yfa(j.d||1)} ${MN[j.mi]} — ${esc(j.title||'بدون عنوان')}`,
-      `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(j.op)}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
+      `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(opLabel(j.op))}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
     (L.length?'':'<div class="m" style="margin-top:12px">این پوشه خالی است.</div>');
 }
 
@@ -776,13 +778,13 @@ function operationChart(counts){
     const portion=counts[op]/total*100,start=offset;offset+=portion;
     return `<circle class="op-slice" cx="60" cy="60" r="42" pathLength="100" stroke="${OP_COLORS[op]}" stroke-dasharray="${portion} ${100-portion}" stroke-dashoffset="${-start}"/>`;
   }).join(''):'';
-  const label=OPS.map(op=>`${op} ${fmt(counts[op]||0)}`).join('، ');
+  const label=OPS.map(op=>`${opLabel(op)} ${fmt(counts[op]||0)}`).join('، ');
   return `<div class="op-panel"><h4>تفکیک فایل‌ها بر اساس نوع عملیات</h4><div class="op-panel-body">
     <svg class="op-chart" viewBox="0 0 120 120" role="img" aria-label="تفکیک نوع عملیات: ${esc(label)}">
       <circle class="op-track" cx="60" cy="60" r="42"/>${slices}
       <text class="op-total" x="60" y="58">${fmt(total)}</text><text class="op-total-label" x="60" y="73">عملیات</text>
     </svg>
-    <ul class="op-legend">${OPS.map(op=>`<li><span class="op-name"><i class="op-dot" style="background:${OP_COLORS[op]}"></i>${op}</span><b>${fmt(counts[op]||0)}</b></li>`).join('')}</ul>
+    <ul class="op-legend">${OPS.map(op=>`<li><span class="op-name"><i class="op-dot" style="background:${OP_COLORS[op]}"></i>${opLabel(op)}</span><b>${fmt(counts[op]||0)}</b></li>`).join('')}</ul>
   </div></div>`;
 }
 function monthTable(y,per){
@@ -798,7 +800,7 @@ function monthTable(y,per){
     </div>
     <div class="op-month-label">تفکیک عملیات</div>
     <div class="op-month-counts" aria-label="تفکیک فایل‌ها بر اساس نوع عملیات">
-      ${OPS.map(op=>`<span><span class="op-name"><i class="op-dot" style="background:${OP_COLORS[op]}"></i>${op}</span><b>${fmt(p.ops[op]||0)}</b></span>`).join('')}
+      ${OPS.map(op=>`<span><span class="op-name"><i class="op-dot" style="background:${OP_COLORS[op]}"></i>${opLabel(op)}</span><b>${fmt(p.ops[op]||0)}</b></span>`).join('')}
     </div>
     <button class="month-open" data-a="go" data-y="${y}" data-m="${i}" aria-label="نمایش داشبورد ${MN[i]} ${yfa(y)}">نمایش داشبورد ماهانه</button>
   </article>`).join('')+`</div>`;
@@ -888,7 +890,7 @@ function render(){
   if(!j){m.innerHTML=hdr()+folderView();return}
   m.innerHTML=hdr()+crumbs()+`<div class="box"><h2>وارد کردن اطلاعات</h2><div class="g2">
 <div><label>نام / شماره‌ی فایل</label><input data-f="title" value="${esc(j.title)}"></div>
-<div><label>نوع عملیات</label><select data-f="op">${OPS.map(o=>`<option${o===j.op?' selected':''}>${o}</option>`).join('')}</select></div>
+<div><label>نوع عملیات</label><select data-f="op">${OPS.map(o=>`<option value="${o}"${o===j.op?' selected':''}>${opLabel(o)}</option>`).join('')}</select></div>
 <div><label>نوع فایل</label><select data-f="kind"><option value="b"${j.kind==='b'?' selected':''}>💥 انفجاری</option><option value="n"${j.kind==='n'?' selected':''}>⛰️ غیرانفجاری</option></select></div>
 <div><label>سال (شمسی)</label><input type="number" data-f="y" value="${j.y}" min="1380" max="1500"></div>
 <div><label>ماه</label><select data-f="mi">${MN.map((n,i)=>`<option value="${i}"${i===j.mi?' selected':''}>${n}</option>`).join('')}</select></div>
@@ -1002,7 +1004,7 @@ async function makeZip(files){
 }
 function infoText(j){
   const sf=k=>{const s=j.s[k],ms=j.media.filter(m=>m.k===k&&m.role!=='pts');return `تاریخ برداشت: ${s.date||'-'}\r\nفایل برداشتی: ${s.file||'-'}\r\nتعداد نقطه: ${s.pts.length} — تعداد خط: ${s.lines.length}\r\nتعداد عکس و فیلم: ${ms.length}`};
-  return ['اطلاعات فایل برداشتی','',`معدن: ${S.mine}`,`نام فایل: ${j.title}`,`نوع فایل: ${KN[j.kind]}`,`نوع عملیات: ${j.op||'-'}`,`تاریخ: ${j.y}/${j.mi+1}/${j.d||1}`,`پله: ${j.place}`,`پیمانکار: ${j.client}`,`توضیحات: ${j.note}`,'',
+  return ['اطلاعات فایل برداشتی','',`معدن: ${S.mine}`,`نام فایل: ${j.title}`,`نوع فایل: ${KN[j.kind]}`,`نوع عملیات: ${opLabel(j.op)||'-'}`,`تاریخ: ${j.y}/${j.mi+1}/${j.d||1}`,`پله: ${j.place}`,`پیمانکار: ${j.client}`,`توضیحات: ${j.note}`,'',
     '--- سطح اولیه ---',sf('i'),'','--- سطح نهایی ---',sf('f'),'',
     '--- حجم ---',`حجم محاسبه‌شده: ${j.vol?j.vol+' m3':'ثبت نشده'}`].join('\r\n');
 }
@@ -1064,7 +1066,7 @@ ${ms.length?`<div class="ph">${ms.slice(0,6).map(m=>`<img src="${U[m.id]}" alt="
   $('repbody').innerHTML=`
 <div class="hd"><div><h1>گزارش برداشت و حجم فایل</h1><p class="sub">${esc(S.mine)} — نقشه‌برداری معدن سریدون</p></div>
 <div style="text-align:left;font-size:.85rem;color:#5d6b63" dir="ltr">${today()}</div></div>
-<table>${row('نام / شماره‌ی فایل',j.title)}${row('نوع فایل',KN[j.kind])}${row('نوع عملیات',j.op)}${row('تاریخ',`${j.y}/${j.mi+1}/${j.d||1}`)}${row('پله',j.place)}${row('پیمانکار',j.client)}${row('توضیحات',j.note)}${row('حجم محاسبه‌شده',volNum(j)!=null?fmt(volNum(j))+' متر مکعب':'ثبت نشده')}</table>
+<table>${row('نام / شماره‌ی فایل',j.title)}${row('نوع فایل',KN[j.kind])}${row('نوع عملیات',opLabel(j.op))}${row('تاریخ',`${j.y}/${j.mi+1}/${j.d||1}`)}${row('پله',j.place)}${row('پیمانکار',j.client)}${row('توضیحات',j.note)}${row('حجم محاسبه‌شده',volNum(j)!=null?fmt(volNum(j))+' متر مکعب':'ثبت نشده')}</table>
 <h3 style="margin:16px 0 4px;color:#0b2a3a;font-size:1rem">سطح اولیه (قبل از عملیات)</h3>${st('i')}
 <h3 style="margin:16px 0 4px;color:#0b2a3a;font-size:1rem">سطح نهایی (بعد از عملیات)</h3>${st('f')}
 <p class="sub" style="margin-top:14px">تعداد عکس: ${photos.length} — تعداد فیلم: ${vids.length} — مجموع فایل‌های پیوست: ${cnt(j)}</p>
@@ -1103,6 +1105,7 @@ function setSt(t){ST=t;const e=$('st');if(e)e.textContent=t}
 /* ---------- پوشه‌ی دیسک (File System Access API، فقط Chrome/Edge) ---------- */
 const syncJob=j=>{sy=sy.then(async()=>{
   if(!DIR||!j)return;
+  if(j.op==='Heel')j.op='Bench Heel';
   try{
     if(await DIR.queryPermission({mode:'readwrite'})!=='granted'){setSt('برای ذخیره در پوشه «تغییر پوشه» را بزنید');return}
     j.dir=j.dir||`${j.kind==='b'?'انفجاری':'غیرانفجاری'}/${j.y}-${String(j.mi+1).padStart(2,'0')}_${MN[j.mi]}/${String(j.d||1).padStart(2,'0')}_${safe(j.title||'فایل')}_${j.id}`;
@@ -1127,6 +1130,7 @@ async function restore(){
     if(jf){
       let j;try{j=JSON.parse(await jf.text())}catch(e){return}
       if(!j.id||S.jobs.some(x=>x.id===j.id))return;
+      if(j.op==='Heel')j.op='Bench Heel';
       j.dir=path;
       for(const m of (j.media||[]).slice()){
         try{const f=await(await(await d.getDirectoryHandle(m.k==='i'?'initial':'final')).getFileHandle(fileOf(m))).getFile();await tx('media','readwrite',o=>o.put(f,m.id));m.synced=true}
@@ -1246,6 +1250,7 @@ document.addEventListener('change',e=>{
     DIR=await tx('kv','readonly',o=>o.get('dir')).catch(()=>null)||null;
     if(DIR)ST=(await DIR.queryPermission({mode:'readwrite'}))==='granted'?'متصل به پوشه: '+DIR.name:'برای ادامه‌ی ذخیره در پوشه «تغییر پوشه» را بزنید';
   }catch(e){warnBox()}
+  if(fixOps())await save();
   if(S.cur&&J())openJob(S.cur);else render();
 })();
 </script>
