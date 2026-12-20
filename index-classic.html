@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقشه‌برداری معدن سریدون</title>
+<meta name="theme-color" content="#0c141d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%3E%3Cpath%20d='M18%2016%207%2033M18%2016l11%2017M18%2016v17'%20fill='none'%20stroke='%23f5a524'%20stroke-width='2.4'%20stroke-linecap='round'/%3E%3Crect%20x='11'%20y='5'%20width='14'%20height='10'%20rx='2.5'%20fill='%230f141a'%20stroke='%23f5a524'%20stroke-width='2.2'/%3E%3Ccircle%20cx='18'%20cy='10'%20r='2.6'%20fill='none'%20stroke='%2338bdf8'%20stroke-width='1.8'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0b2a3a;--navy2:#14425a;--teal:#1d8a9a;--org:#f28c28;--paper:#f3f0e6;--ink:#10222c;--line:#c8c2b0;--ok:#1f6f4a;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:16px;line-height:1.7;
+ background-image:linear-gradient(rgba(20,66,90,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(20,66,90,.07) 1px,transparent 1px);background-size:28px 28px}
+#app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+@media(max-width:800px){#app{grid-template-columns:1fr}}
+aside{background:var(--navy);color:#e6efe9;padding:14px;border-left:4px solid var(--org)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:1.15rem;font-weight:800;margin:0;color:#fff;line-height:1.3}
+.bsub{color:#7fb3c2;font-size:.85rem;margin:0 0 12px}
+section{padding:16px;max-width:960px;width:100%}
+h2{font-size:1.1rem;color:var(--navy);font-weight:800;margin:0 0 8px}
+h2::before{content:"";display:inline-block;width:9px;height:9px;background:var(--org);transform:rotate(45deg);margin-left:9px}
+.box{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy2);border-radius:6px;padding:14px;margin-bottom:14px;box-shadow:0 2px 0 rgba(11,42,58,.07)}
+label{display:block;font-size:.95rem;color:#40525c;font-weight:600;margin-top:8px}
+input,select,textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+textarea{height:60px}
+input[type=checkbox]{width:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.g2{grid-template-columns:1fr}}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--org);background:var(--org);color:#1a1208;border-radius:6px;padding:6px 14px}
+button.alt{background:#fff;color:var(--navy2);border-color:var(--navy2)}
+aside button.alt{background:transparent;color:#cfe3ea;border-color:#2c6a84}
+button.dng{background:#fff;color:var(--bad);border-color:var(--bad)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.m{color:#5d6b63;font-size:.92rem}
+.opl{display:flex;gap:6px;align-items:center;color:#9fc6d3;font-size:.9rem;margin:0 0 8px}
+.opl select{width:auto}
+.job{display:block;width:100%;text-align:right;background:transparent;color:#dbe9ee;border:1px solid #1f5670;border-radius:6px;margin-bottom:6px;font-weight:400;font-size:.95rem;position:relative;overflow:hidden;transition:background .2s,transform .15s}
+.job:active{transform:scale(.98)}
+.job.on{background:var(--org);color:#1a1208;border-color:var(--org);font-weight:700}
+.job.sub{padding-right:26px}.job.sub2{padding-right:42px}.job.sub3{padding-right:58px}.job.sub4{padding-right:74px}
+summary{cursor:pointer}
+.cr{background:#fff;border:1px solid var(--line);border-right:4px solid var(--org);padding:6px 10px;border-radius:4px;margin-bottom:12px}
+.cr button{background:none;border:0;color:var(--navy2);padding:2px 4px}
+.fld{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:12px}
+.it{position:relative;overflow:hidden;padding:18px 10px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(165deg,#ffffff 0%,#eaf5f7 100%);box-shadow:0 8px 18px rgba(11,42,58,.10);text-align:center;color:var(--ink);font-weight:700;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.it:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(11,42,58,.16);border-color:var(--teal);background:linear-gradient(165deg,#fffaf1 0%,#fdeedb 100%)}
+.it:active{transform:scale(.96)}
+.it::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 Q10 0 20 8 T40 8 V16 H0Z' fill='%231d8a9a' fill-opacity='.22'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:40px 16px}
+.it:hover::after{animation:wavemove 1.6s linear infinite}
+@keyframes wavemove{to{background-position:40px 0}}
+.it .ic{display:flex;align-items:center;justify-content:center;width:68px;height:68px;margin:0 auto 8px;border-radius:50%;font-size:2.1rem;line-height:1;background:radial-gradient(circle at 32% 28%,#ffffff 0%,#d4ebf1 70%);box-shadow:inset 0 -4px 0 rgba(11,42,58,.07),0 4px 10px rgba(29,138,154,.28)}
+.it:hover .ic{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.it small{display:block;color:#5d6b63;font-weight:400;font-size:.88rem}
+.bd{display:inline-block;border-radius:10px;padding:0 8px;font-size:.8rem;background:var(--navy2);color:#fff;margin-left:4px}
+.bd.bo{background:var(--org);color:#1a1208}
+.addb{display:inline-flex;align-items:center;gap:10px;font-size:1.05rem;position:relative;overflow:hidden}
+.plus{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font:700 1.3rem/1 Arial,sans-serif;color:#fff;background:rgba(255,255,255,.28);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 10px rgba(255,255,255,.55)}
+.wring{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid var(--org);border-radius:50%;pointer-events:none;z-index:50;animation:wring .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes wring{0%{transform:scale(.2);opacity:.95}100%{transform:scale(7);opacity:0}}
+.fc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;background:#e4f0f3;border-radius:6px;border-right:3px solid var(--teal)}
+.fc a,.bar a{color:var(--teal);font-weight:700}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+figure{margin:0;position:relative}
+figure img,figure video{width:100%;height:100px;object-fit:cover;border-radius:6px;background:#000}
+figure button{position:absolute;top:3px;left:3px;padding:0 7px;background:var(--bad);border-color:var(--bad);color:#fff}
+figure a.dl{position:absolute;bottom:3px;left:3px;background:var(--ok);color:#fff;border-radius:4px;padding:0 6px;text-decoration:none;font-size:.8rem}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+#warn{background:#fde7e5;color:var(--bad);padding:8px 12px;border-radius:6px;margin-bottom:10px}
+#vw{position:fixed;inset:0;background:#071a24;z-index:20;display:flex;flex-direction:column;color:#e6efe9}
+#vw[hidden]{display:none}
+.vt{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 12px;background:var(--navy);border-bottom:3px solid var(--org)}
+.vt label{display:inline-flex;gap:5px;margin:0;color:#e6efe9;font-size:.9rem;align-items:center}
+.vt input[type=number]{width:70px}
+.vt button{padding:4px 12px;background:transparent;color:#dbe9ee;border-color:#2c6a84}
+.vt button.dng{color:#ff9b93;border-color:#ff9b93}
+#vc{flex:1;width:100%;min-height:0;cursor:grab;touch-action:none}
+#vinfo{padding:6px 12px;color:#98a89f;font-size:.9rem}
+</style>
+<style id="theme">
+/* ===== طرح «سریدون»: گرافیتی تیره، خطوط مورب صاف، گوشه‌های کم‌شعاع، بدون موج ===== */
+:root{color-scheme:dark;--bg:#12161c;--card:#1a2028;--card2:#212934;--edge:#2b3543;--txt:#e9edf2;--dim:#94a3b5;--amber:#f5a524;--amber2:#e07b1a;--teal:#38bdf8;--navy2:#38bdf8;--org:#f5a524;--bad:#ef5b52;--ok:#34d399;--line:#2b3543;--ink:#e9edf2}
+body{background-color:var(--bg);color:var(--txt);
+ background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 14px),
+   radial-gradient(900px 500px at 92% -8%,rgba(245,165,36,.10),transparent 62%),
+   radial-gradient(800px 460px at -5% 105%,rgba(56,189,248,.08),transparent 62%);
+ background-attachment:fixed}
+/* والپیپر کم‌رنگ بیل مکانیکی کاترپیلار با چکش پشت کل نرم‌افزار */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:url(cat_hammer.jpg) center/cover no-repeat;
+ opacity:.16;filter:saturate(.9) contrast(1.05) brightness(.84) blur(1px);
+ -webkit-mask-image:radial-gradient(130% 110% at 55% 25%,#000 28%,rgba(0,0,0,.42) 100%);
+ mask-image:radial-gradient(130% 110% at 55% 25%,#000 28%,rgba(0,0,0,.42) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(18,22,28,.18) 0%,rgba(18,22,28,.58) 100%),
+   radial-gradient(760px 460px at 80% 0%,rgba(245,165,36,.16),transparent 62%)}
+#app{position:relative;z-index:1}
+aside{background:#0e1218;border-left:1px solid var(--edge);position:relative}
+aside::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--amber)}
+.brand h1{color:#fff;font-weight:800}
+.bsub{color:var(--dim)}
+section{max-width:1040px}
+h2{color:#fff;font-size:1.02rem;letter-spacing:.2px}
+h2::before{width:4px;height:16px;background:var(--amber);transform:none;border-radius:1px;box-shadow:none;vertical-align:-3px}
+.box{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+label{color:var(--dim);font-weight:600;font-size:.92rem}
+input,select,textarea{background:#0f141a;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px 10px;transition:border-color .14s,box-shadow .14s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.20)}
+option{background:#0f141a;color:var(--txt)}
+input::placeholder,textarea::placeholder{color:#5b6b7d}
+button{background:var(--amber);border:1px solid var(--amber);color:#171006;border-radius:6px;padding:8px 16px;box-shadow:none;font-weight:700;transition:background .14s,border-color .14s,transform .1s}
+button:hover{background:#ffb63d;border-color:#ffb63d;filter:none;box-shadow:none}
+button:active{transform:translateY(1px)}
+button.alt,aside button.alt{background:transparent;color:#cfdae6;border:1px solid var(--edge);box-shadow:none}
+button.alt:hover{border-color:var(--amber);color:#fff;background:rgba(245,165,36,.07)}
+button.dng{background:transparent;color:var(--bad);border:1px solid rgba(239,91,82,.5);box-shadow:none}
+.m{color:var(--dim)}
+.opl{color:var(--dim);font-size:.9rem}
+.opl select{padding:4px 8px}
+.job{color:#c3cfdb;border:1px solid transparent;border-right:2px solid transparent;border-radius:5px;background:transparent;box-shadow:none;padding:7px 12px;transition:background .14s,color .14s,border-color .14s}
+.job:hover{background:rgba(255,255,255,.045);border-color:transparent;border-right-color:var(--edge);color:#fff;filter:none;box-shadow:none}
+.job.on{background:rgba(245,165,36,.14);color:#fff;border-color:transparent;border-right-color:var(--amber)}
+.cr{background:var(--card);border:1px solid var(--edge);border-right:3px solid var(--amber);border-radius:8px;padding:6px 14px}
+.cr button{background:none;border:0;color:var(--teal);box-shadow:none;padding:2px 4px;transform:none}
+.cr b{color:#fff}
+.fld{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--edge);border-radius:10px;color:var(--txt);box-shadow:0 4px 14px rgba(0,0,0,.25);padding:20px 12px 20px;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
+.it::after{display:none}
+.it:hover{background:var(--card2);border-color:rgba(245,165,36,.55);box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(245,165,36,.16);transform:translateY(-3px)}
+.it:hover::after{animation:none}
+.it .ic{width:56px;height:56px;border-radius:8px;font-size:1.8rem;background:#0f141a;border:1px solid var(--edge);box-shadow:none;margin-bottom:10px}
+.it:hover .ic{animation:none;border-color:var(--amber);background:#14191f}
+.it small{color:var(--dim);font-size:.86rem}
+.bd{background:rgba(56,189,248,.14);color:#a5e2ff;border:1px solid rgba(56,189,248,.32);border-radius:5px}
+.bd.bo{background:rgba(245,165,36,.14);color:#ffd08a;border:1px solid rgba(245,165,36,.36)}
+.plus{width:22px;height:22px;font-size:1.15rem;color:#171006;background:rgba(23,16,6,.16);border:1.5px solid rgba(23,16,6,.35);box-shadow:none}
+.wring{display:none;animation:none}
+.fc{background:#0f141a;border:1px solid var(--edge);border-right:3px solid var(--teal);border-radius:6px;color:var(--txt)}
+.fc a,.bar a{color:var(--teal)}
+figure img,figure video{border-radius:6px;border:1px solid var(--edge)}
+figure button{background:var(--bad);color:#fff;box-shadow:none;padding:0 8px;border-radius:5px;border-color:var(--bad)}
+figure a.dl{background:var(--ok);color:#06210f;border-radius:5px}
+#warn{background:rgba(239,91,82,.12);color:#ffb3ad;border:1px solid rgba(239,91,82,.38);border-radius:6px}
+#vw{background:#0b0f14}
+.vt{background:#0e1218;border-bottom:2px solid var(--amber)}
+.vt button{background:transparent;color:#cfdae6;border:1px solid var(--edge);box-shadow:none;padding:4px 12px}
+.vt button.dng{color:var(--bad);border-color:rgba(239,91,82,.5)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2b3543;border-radius:10px}::-webkit-scrollbar-track{background:transparent}
+
+/* ===== کنترل‌های برجسته‌ی نقشه‌برداری: نوع عملیات و افزودن، هم‌اندازه ===== */
+.bar>.opl,.opl{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 12px;margin:0;
+ background:linear-gradient(180deg,#28323f,#1b2330);border:1px solid #3a4655;border-radius:9px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.45),0 4px 0 #0a0e13,0 7px 14px rgba(0,0,0,.42);
+ color:#c8d5e2;font-size:.86rem;font-weight:600;letter-spacing:.2px;white-space:nowrap;position:relative}
+.opl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.22),0 0 8px rgba(245,165,36,.65);flex:none}
+.opl select{height:30px;padding:0 8px 0 22px;border:1px solid #0d1218;border-radius:6px;background:linear-gradient(180deg,#0e131a,#151b23);
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.65);font-weight:700;font-size:.84rem;color:var(--amber);cursor:pointer;width:auto;min-width:96px}
+.opl select:focus{box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 0 0 2px rgba(245,165,36,.4)}
+.addb{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;margin:0 0 8px;
+ background:linear-gradient(180deg,#ffbf45,#e08a12);border:1px solid #a5650c;border-radius:9px;color:#1a1105;font-size:.95rem;font-weight:800;letter-spacing:.2px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,70,5,.45),0 4px 0 #7d4b08,0 8px 16px rgba(224,138,18,.32);
+ transition:transform .1s,box-shadow .1s,filter .14s}
+.addb:hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,70,5,.45),0 4px 0 #7d4b08,0 10px 22px rgba(224,138,18,.45)}
+.addb:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(120,70,5,.4),0 0 0 #7d4b08,0 2px 6px rgba(0,0,0,.4)}
+.addb .plus{width:20px;height:20px;font-size:1.05rem;border-radius:50%;background:rgba(26,17,5,.18);border:1.5px solid rgba(26,17,5,.35);color:#1a1105;box-shadow:none}
+aside .bar{gap:8px}
+aside .bar button{height:34px;padding:0 12px;font-size:.85rem}
+#side>.opl{display:flex;width:100%;margin-bottom:8px}
+#side>.opl select{flex:1;min-width:0}
+#side>.addb{display:flex;width:100%;margin-bottom:12px}
+/* نشانه‌های نقشه‌برداری */
+section>h2:first-child, #main>h2{position:relative}
+.box{position:relative}
+.box::before,.box::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none;opacity:.5}
+.box::before{top:6px;right:6px;border-top:2px solid var(--amber);border-right:2px solid var(--amber)}
+.box::after{bottom:6px;left:6px;border-bottom:2px solid var(--teal);border-left:2px solid var(--teal)}
+.cr{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.it .ic{border-radius:6px}
+.it:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 0 #0a0e13,0 12px 22px rgba(0,0,0,.45)}
+.dlbox{background:linear-gradient(180deg,#1d2531,#171d26);border-color:rgba(245,165,36,.4)}
+.dlbox h2::before{background:var(--teal)}
+.dlbox .bar{margin-top:4px}
+.dlbox #dlmsg{color:var(--dim)}
+/* نوار سه ایکون پایین فرم: دانلود، Report، حذف */
+.actbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 40px;padding:12px 14px;border:1px solid var(--edge);border-radius:10px;
+ background:linear-gradient(180deg,#1b2330,#141a22);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 0 #0a0e13,0 10px 20px rgba(0,0,0,.4)}
+.actbar .m{flex:1;min-width:120px;text-align:left}
+.act{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:88px;height:74px;padding:0;
+ background:linear-gradient(180deg,#28323f,#1b2330);border:1px solid #3a4655;border-radius:10px;color:#cfdae6;font-weight:700;font-size:.8rem;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.45),0 4px 0 #0a0e13,0 8px 16px rgba(0,0,0,.42);
+ transition:transform .1s,box-shadow .1s,filter .14s,border-color .14s}
+.act .ai{font-size:1.55rem;line-height:1}
+.act .al{font-size:.8rem;letter-spacing:.2px}
+.act:hover{filter:brightness(1.12);border-color:var(--amber)}
+.act:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 #0a0e13,0 2px 6px rgba(0,0,0,.4)}
+.act.dgr{color:#ffb3ad;border-color:rgba(239,91,82,.5)}
+.act.dgr:hover{border-color:var(--bad);background:linear-gradient(180deg,#3a2222,#241618)}
+.act.save{color:#12240f;border-color:#a5650c;background:linear-gradient(180deg,#ffbf45,#e08a12);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(120,70,5,.45),0 4px 0 #7d4b08,0 8px 16px rgba(224,138,18,.3)}
+.act.save:hover{border-color:#c07a12;filter:brightness(1.06)}
+.act.save:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 #7d4b08,0 2px 6px rgba(0,0,0,.4)}
+.act.save.ok{background:linear-gradient(180deg,#5ee0a4,#22a86c);border-color:#1c8a58;color:#04210f}
+@media(max-width:600px){.act{width:78px;height:68px}.act .ai{font-size:1.4rem}}
+/* ---- برگه‌ی Report ---- */
+#rep{position:fixed;inset:0;z-index:30;background:#0b0f14;overflow:auto;padding:18px;color:var(--txt)}
+#rep[hidden]{display:none}
+#rep .sh{max-width:800px;margin:0 auto;background:#fff;color:#12202c;border-radius:8px;padding:26px 30px;font-family:Tahoma,sans-serif;line-height:1.9}
+#rep h1{font-size:1.25rem;margin:0 0 2px;color:#0b2a3a}
+#rep .sub{color:#5d6b63;font-size:.9rem;margin:0 0 14px}
+#rep .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #f5a524;padding-bottom:10px;margin-bottom:14px}
+#rep .k{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:.92rem}
+#rep .k b{color:#0b2a3a}
+#rep table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}
+#rep td,#rep th{border:1px solid #b9c2c8;padding:6px 9px;text-align:right}
+#rep th{background:#eef3f5;color:#0b2a3a}
+#rep .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#rep .ph img{width:100%;height:120px;object-fit:cover;border:1px solid #ccd4d8;border-radius:4px}
+#rep .sg{display:flex;gap:24px;margin-top:34px}
+#rep .sg div{flex:1;border-top:1px solid #12202c;text-align:center;padding-top:6px;font-size:.9rem}
+#rep .rb{max-width:800px;margin:0 auto 12px;display:flex;gap:10px;flex-wrap:wrap}
+@media print{body>*:not(#rep){display:none!important}#rep{position:static;padding:0;background:#fff;overflow:visible}#rep .sh{box-shadow:none;border-radius:0;padding:0;max-width:none}#rep .rb{display:none!important}@page{margin:14mm}}
+/* ===== دکمه‌های برجسته: بارگذاری فایل برداشتی و نمایش سه‌بعدی ===== */
+.btnR{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:.9rem;
+ background:linear-gradient(180deg,#2a3544,#1a222e);border:1px solid #44536a;color:#e6eef7;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.45),0 4px 0 #0b1017,0 7px 14px rgba(0,0,0,.42);
+ transition:transform .1s,box-shadow .1s,filter .14s,border-color .14s}
+.btnR:hover{filter:brightness(1.12);border-color:var(--amber)}
+.btnR:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 #0b1017,0 2px 5px rgba(0,0,0,.4)}
+.btnR.sm{padding:5px 10px;font-size:.82rem}
+.btnR.big{height:46px;font-size:.95rem}
+/* دکمه بارگذاری فایل برداشتی: برجسته و کهربایی */
+.btnR[data-a="pts"]{background:linear-gradient(180deg,#ffc45c,#e08a12);border-color:#a5650c;color:#1b1005;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,70,5,.45),0 4px 0 #7d4b08,0 8px 16px rgba(224,138,18,.32)}
+.btnR[data-a="pts"]:hover{filter:brightness(1.06);border-color:#c07a12}
+.btnR[data-a="pts"]:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 #7d4b08,0 2px 6px rgba(0,0,0,.4)}
+/* راهنمای دو رنگ سطح‌ها */
+.lg{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--dim);font-size:.88rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-left:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+/* والپیپر کم‌رنگ بلدوزر کوماتسو پشت کل نرم‌افزار */
+</style>
+</head>
+<body>
+<div id="app"><aside id="side"></aside><section id="main"></section></div>
+
+<div id="vw" hidden>
+<div class="vt"><b>نمایش سه‌بعدی</b>
+<label><input type="checkbox" id="vi" checked>🔵 سطح اولیه</label>
+<label><input type="checkbox" id="vf" checked>🟠 سطح نهایی</label>
+<label><input type="checkbox" id="vp" checked>نقاط</label>
+<label><input type="checkbox" id="vl" checked>خطوط</label>
+<label>اغراق ارتفاع ×<input type="number" id="vz" value="2" min="0.1" step="0.5"></label>
+<button data-a="vtop">نمای بالا</button><button data-a="v3d">سه‌بعدی</button><button data-a="vspin">چرخش خودکار</button><button class="dng" data-a="vclose">بستن</button></div>
+<canvas id="vc"></canvas><div id="vinfo"></div>
+</div>
+
+<div id="rep" hidden>
+<div class="rb"><button data-a="repprint">🖨 چاپ / ذخیره PDF</button><button class="alt" data-a="repclose">بستن</button></div>
+<div class="sh" id="repbody"></div>
+</div>
+
+<script>
+/* ---------- کمک‌ها ---------- */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const OPS=['Boulder','Line','Bench Heel'];
+const KN={b:'انفجاری',n:'غیرانفجاری'},KI={b:'💥',n:'⛰️'};
+const safe=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,50);
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+const yfa=y=>String(+y);
+const jal=()=>{const o={};new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(p=>{if(['year','month','day'].includes(p.type))o[p.type]=+p.value});return o};
+const today=()=>{const t=jal();return t.year+'/'+String(t.month).padStart(2,'0')+'/'+String(t.day).padStart(2,'0')};
+
+/* ---------- وضعیت ---------- */
+let S={jobs:[],cur:null,nav:{},fold:[],mine:'معدن شماره 2 سریدون',op:'Boulder'};
+let DB=null,DIR=null,ST='',tm=null,sy=Promise.resolve();
+const U={};
+const fixOps=()=>{let c=false;if(S.op==='Heel'){S.op='Bench Heel';c=true}for(const j of S.jobs||[])if(j.op==='Heel'){j.op='Bench Heel';c=true}return c};
+const J=()=>S.jobs.find(j=>j.id===S.cur);
+const volNum=j=>{const v=parseFloat(String(j.vol??'').replace(/,/g,''));return isNaN(v)?null:v};
+
+/* ---------- ذخیره در مرورگر (IndexedDB) ---------- */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('pashnedb',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('media')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(st,m,f)=>new Promise((ok,no)=>{const t=DB.transaction(st,m),q=f(t.objectStore(st));t.oncomplete=()=>ok(q?q.result:undefined);t.onerror=()=>no(t.error)});
+function warnBox(){if(!$('warn'))$('main').insertAdjacentHTML('afterbegin','<div id="warn">ذخیره در مرورگر ممکن نیست. از «پوشه‌ی دیسک» یا دانلود zip استفاده کنید.</div>')}
+const save=async()=>{try{await tx('kv','readwrite',o=>o.put(S,'state'))}catch(e){warnBox()}syncJob(J())};
+const sv=()=>{clearTimeout(tm);tm=setTimeout(save,400)};
+
+/* ---------- خواندن نقاط: متن (X Y Z) ---------- */
+const fa=s=>s.replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.');
+const splitRow=l=>(l.includes('\t')?l.split('\t'):l.includes(';')?l.split(';'):l.includes(',')?l.split(','):l.trim().split(/\s+/)).map(x=>x.trim());
+const isNum=s=>s!==''&&!isNaN(Number(s));
+function parsePts(t){
+  const rows=fa(t).split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(splitRow);
+  const good=rows.filter(r=>r.filter(isNum).length>=3);
+  if(!good.length)return{pts:[],lines:[],bad:rows.length};
+  const hasId=good[0].length>=4&&/^\d+$/.test(good[0][0]);
+  const i=hasId?1:0,a=[],b=[];
+  good.forEach(r=>{if(isNum(r[i])&&isNum(r[i+1])){a.push(Math.abs(+r[i]));b.push(Math.abs(+r[i+1]))}});
+  a.sort((x,y)=>x-y);b.sort((x,y)=>x-y);
+  const m=a.length>>1,swap=a[m]>b[m],pts=[];let bad=0;
+  rows.forEach(r=>{
+    if(!isNum(r[i])||!isNum(r[i+1])||!isNum(r[i+2])){bad++;return}
+    const p=+r[i],q=+r[i+1],z=+r[i+2];
+    pts.push(swap?[q,p,z]:[p,q,z]);
+  });
+  return{pts,lines:[],bad};
+}
+
+/* ---------- خواندن DXF متنی (ASCII) ---------- */
+function parseDxf(t){
+  const L=t.split(/\r?\n/),E=[];let e=null,sec='';
+  for(let k=0;k+1<L.length;k+=2){
+    const c=parseInt(L[k].trim(),10),v=L[k+1].trim();
+    if(c===0){if(e&&sec==='ENTITIES')E.push(e);e={t:v,d:[]}}
+    else if(e){if(c===2&&e.t==='SECTION')sec=v;e.d.push([c,v])}
+  }
+  if(e&&sec==='ENTITIES')E.push(e);
+  const pts=[],lines=[];let poly=null;
+  const first=(en,c)=>{const p=en.d.find(q=>q[0]===c);return p?parseFloat(p[1]):0};
+  E.forEach(en=>{
+    const f=c=>first(en,c);
+    if(en.t==='POINT')pts.push([f(10),f(20),f(30)]);
+    else if(en.t==='LINE')lines.push([[f(10),f(20),f(30)],[f(11),f(21),f(31)]]);
+    else if(en.t==='LWPOLYLINE'){
+      const z=f(38),v=[];
+      en.d.forEach(q=>{
+        if(q[0]===10)v.push([parseFloat(q[1]),0,z]);
+        else if(q[0]===20&&v.length)v[v.length-1][1]=parseFloat(q[1]);
+      });
+      if(v.length>1)lines.push(v);
+    }
+    else if(en.t==='POLYLINE')poly=[];
+    else if(en.t==='VERTEX'&&poly)poly.push([f(10),f(20),f(30)]);
+    else if(en.t==='SEQEND'&&poly){if(poly.length>1)lines.push(poly);poly=null}
+    else if(en.t==='3DFACE'){const q=[0,1,2,3].map(i=>[f(10+i),f(20+i),f(30+i)]);lines.push([...q,q[0]])}
+  });
+  return{pts,lines,bad:0};
+}
+const allPts=s=>{if(s.pts.length>=3)return s.pts;const u=[];(s.lines||[]).forEach(l=>l.forEach(p=>u.push(p)));return u};
+const rng=p=>{if(!p.length)return'-';let a=1e99,b=-1e99;p.forEach(q=>{a=Math.min(a,q[2]);b=Math.max(b,q[2])});return fmt(a)+' تا '+fmt(b)};
+
+/* ---------- پوشه‌بندی ---------- */
+function tree(){
+  const T={b:{},n:{}},add=(k,y,m)=>{if(!T[k])return;T[k][y]=T[k][y]||new Set();if(m!==''&&m!=null)T[k][y].add(+m)};
+  S.jobs.forEach(j=>add(j.kind,j.y,j.mi));
+  (S.fold||[]).forEach(f=>{const[k,y,m]=f.split('|');if(y)add(k,y,m)});
+  return T;
+}
+const recs=(k,y,m)=>S.jobs.filter(j=>j.kind===k&&j.y==y&&j.mi==m).sort((a,b)=>(a.d||0)-(b.d||0));
+const cnt=j=>j.media.filter(m=>m.role!=='pts').length;
+const addBtn=()=>`<button data-a="new" class="addb"><span class="plus">+</span>افزودن</button>`;
+const opSel=()=>`<label class="opl">نوع عملیات <select data-g="op">${OPS.map(o=>`<option${o===S.op?' selected':''}>${o}</option>`).join('')}</select></label>`;
+
+function sideTree(){
+  const T=tree(),N=S.nav||{},B=(cls,on,attrs,txt)=>`<button class="job ${cls} ${on?'on':''}" ${attrs}>${txt}</button>`;
+  let h=B('',false,'data-a="go"','🗂 پوشه‌ی اصلی');
+  ['b','n'].forEach(k=>{
+    h+=B('sub',N.k===k&&N.y==null&&!S.cur,`data-a="go" data-k="${k}"`,`${N.k===k?'📂':'📁'} ${KI[k]} ${KN[k]}`);
+    if(N.k===k)Object.keys(T[k]).sort((a,b)=>b-a).forEach(y=>{
+      h+=B('sub2',N.y==y&&N.mi==null&&!S.cur,`data-a="go" data-k="${k}" data-y="${y}"`,`${N.y==y?'📂':'📁'} ${yfa(y)}`);
+      if(N.y==y)[...T[k][y]].sort((a,b)=>b-a).forEach(m=>{
+        h+=B('sub3',N.mi===m&&!S.cur,`data-a="go" data-k="${k}" data-y="${y}" data-m="${m}"`,`${N.mi===m?'📂':'📁'} ${MN[m]}`);
+        if(N.mi===m)recs(k,y,m).forEach(j=>{h+=B('sub4',j.id===S.cur,`data-a="open" data-id="${j.id}"`,`📄 ${yfa(j.d||1)} ${esc(j.title||'بدون عنوان')}`)});
+      });
+    });
+  });
+  return h;
+}
+function side(){
+  $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 36 36" width="38" height="38" aria-hidden="true">
+<path d="M18 16 7 33M18 16l11 17M18 16v17" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round"/>
+<path d="M12 33h12" stroke="#f5a524" stroke-width="2" stroke-linecap="round"/>
+<rect x="11" y="5" width="14" height="10" rx="2.5" fill="#0f141a" stroke="#f5a524" stroke-width="2"/>
+<path d="M14 5V3.5h8V5" fill="none" stroke="#f5a524" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="18" cy="10" r="2.6" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+<path d="M18 7.4v5.2M15.4 10h5.2" stroke="#38bdf8" stroke-width="1.4"/>
+<path d="M6 21l2.5 1M30 21l-2.5 1" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+</svg><h1>نقشه‌برداری معدن سریدون</h1></div>${opSel()}${addBtn()}<div style="margin:10px 0">${sideTree()}</div>
+<div class="m" style="margin-top:12px">پوشه‌ی دیسک (فقط Chrome و Edge)</div>
+<div id="st" class="m">${esc(ST||'متصل نیست')}</div>
+<div class="bar"><button class="alt" data-a="dir">${DIR?'تغییر پوشه':'انتخاب پوشه'}</button>${DIR?'<button class="alt" data-a="sync">همگام‌سازی</button>':''}<button class="alt" data-a="rest">بازیابی از پوشه</button></div>`;
+}
+function crumbs(){
+  const N=S.nav||{},j=J();let h='<div class="cr"><button data-a="go">🗂 پوشه‌ی اصلی</button>';
+  if(N.k)h+=` ‹ <button data-a="go" data-k="${N.k}">${KI[N.k]} ${KN[N.k]}</button>`;
+  if(N.y!=null)h+=` ‹ <button data-a="go" data-k="${N.k}" data-y="${N.y}">📁 ${yfa(N.y)}</button>`;
+  if(N.mi!=null)h+=` ‹ <button data-a="go" data-k="${N.k}" data-y="${N.y}" data-m="${N.mi}">📁 ${MN[N.mi]}</button>`;
+  if(j)h+=` ‹ <b>📄 ${esc(j.title||'بدون عنوان')}</b>`;
+  return h+'</div>';
+}
+function folderView(){
+  const N=S.nav||{},T=tree(),c=crumbs(),F=(a,ic,t,sm)=>`<button class="it" ${a}><span class="ic">${ic}</span>${t}<small>${sm}</small></button>`;
+  if(!N.k)return c+`<div class="fld">`+['b','n'].map(k=>F(`data-a="go" data-k="${k}"`,KI[k],KN[k],S.jobs.filter(j=>j.kind===k).length+' پاشنه')).join('')+'</div>';
+  if(N.y==null){
+    const ys=Object.keys(T[N.k]).sort((a,b)=>b-a);
+    return c+`<div class="bar"><input id="ny" type="number" value="${jal().year}" style="width:110px"><button class="alt" data-a="addy">+ پوشه‌ی سال</button></div><div class="fld">`+
+      ys.map(y=>F(`data-a="go" data-k="${N.k}" data-y="${y}"`,'📁',yfa(y),S.jobs.filter(j=>j.kind===N.k&&j.y==y).length+' پاشنه')).join('')+'</div>';
+  }
+  if(N.mi==null){
+    const ms=[...(T[N.k][N.y]||[])].sort((a,b)=>b-a);
+    return c+`<div class="bar"><select id="nm" style="width:140px">${MN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><button class="alt" data-a="addm">+ پوشه‌ی ماه</button></div><div class="fld">`+
+      ms.map(m=>F(`data-a="go" data-k="${N.k}" data-y="${N.y}" data-m="${m}"`,'📁',MN[m],recs(N.k,N.y,m).length+' پاشنه')).join('')+'</div>';
+  }
+  const L=recs(N.k,N.y,N.mi),net=L.reduce((a,j)=>a+(volNum(j)||0),0);
+  return c+`<div class="bar"><span class="m">${L.length} پاشنه${net?' — جمع حجم '+fmt(net)+' m³':''}</span></div><div class="fld">`+
+    L.map(j=>F(`data-a="open" data-id="${j.id}"`,'📄',`${yfa(j.d||1)} ${MN[j.mi]} — ${esc(j.title||'بدون عنوان')}`,
+      `<span class="bd">${KI[j.kind]} ${KN[j.kind]}</span>${j.op?`<span class="bd bo">${esc(j.op)}</span>`:''}<br>${j.place?esc(j.place)+'<br>':''}${volNum(j)!=null?'حجم '+fmt(volNum(j))+' m³':'حجم ثبت نشده'}<br>اولیه ${j.s.i.file?'✔':'✘'} — نهایی ${j.s.f.file?'✔':'✘'} — ${cnt(j)} عکس/فیلم`)).join('')+'</div>'+
+    (L.length?'':'<div class="m" style="margin-top:12px">این پوشه خالی است.</div>');
+}
+
+/* ---------- صفحه‌ی پاشنه ---------- */
+function stage(k,t){
+  const j=J(),s=j.s[k],ms=j.media.filter(m=>m.k===k&&m.role!=='pts'),raw=j.media.find(m=>m.k===k&&m.role==='pts'),ap=allPts(s),has=s.pts.length||s.lines.length;
+  return `<div class="box"><h2>${t}</h2><label>تاریخ برداشت</label><input data-d="${k}" value="${esc(s.date)}" placeholder="مثلاً 1405/09/12">
+<div class="bar"><button class="btnR" data-a="pts" data-st="${k}">📂 بارگذاری فایل برداشتی (DXF یا TXT)</button><span class="m">${s.file?fmt(s.pts.length)+' نقطه'+(s.lines.length?' — '+fmt(s.lines.length)+' خط':'')+(ap.length?' — Z از '+rng(ap):''):'هنوز فایلی بارگذاری نشده'}</span></div>
+<input type="file" id="pf-${k}" accept=".dxf,.txt,.csv,.pts,.xyz,.dat,.asc" hidden>
+${raw?`<div class="fc">📐 <b>${esc(raw.name)}</b><button class="btnR sm" data-a="view" data-st="${k}">🧊 نمایش سه‌بعدی این سطح</button><a href="${U[raw.id]}" download="${esc(raw.name)}">دانلود فایل</a></div>`:''}
+<div class="bar"><button class="alt" data-a="med" data-st="${k}">افزودن عکس / فیلم</button><span class="m">${ms.length} فایل</span></div>
+<input type="file" id="mf-${k}" multiple accept="image/*,video/*" hidden>
+<div class="th">${ms.map(m=>`<figure>${m.type.startsWith('video')?`<video src="${U[m.id]}" controls preload="metadata"></video>`:`<a href="${U[m.id]}" target="_blank"><img src="${U[m.id]}" alt="${esc(m.name)}"></a>`}<button data-a="rm" data-id="${m.id}" title="حذف">×</button><a class="dl" href="${U[m.id]}" download="${esc(m.name)}" title="دانلود">⬇</a></figure>`).join('')}</div></div>`;
+}
+function render(){
+  side();const j=J(),m=$('main');
+  if(!j){m.innerHTML=folderView();return}
+  m.innerHTML=crumbs()+`<div class="box"><h2>وارد کردن اطلاعات</h2><div class="g2">
+<div><label>نام / شماره‌ی پاشنه</label><input data-f="title" value="${esc(j.title)}"></div>
+<div><label>نوع عملیات</label><select data-f="op">${OPS.map(o=>`<option${o===j.op?' selected':''}>${o}</option>`).join('')}</select></div>
+<div><label>نوع پاشنه</label><select data-f="kind"><option value="b"${j.kind==='b'?' selected':''}>💥 انفجاری</option><option value="n"${j.kind==='n'?' selected':''}>⛰️ غیرانفجاری</option></select></div>
+<div><label>سال (شمسی)</label><input type="number" data-f="y" value="${j.y}" min="1380" max="1500"></div>
+<div><label>ماه</label><select data-f="mi">${MN.map((n,i)=>`<option value="${i}"${i===j.mi?' selected':''}>${n}</option>`).join('')}</select></div>
+<div><label>روز</label><input type="number" data-f="d" value="${j.d||1}" min="1" max="31"></div>
+<div><label>پله</label><input data-f="place" value="${esc(j.place)}"></div>
+<div><label>پیمانکار</label><input data-f="client" value="${esc(j.client)}"></div>
+<div><label>نام معدن</label><input data-g="mine" value="${esc(S.mine)}"></div></div>
+<label>توضیحات</label><textarea data-f="note">${esc(j.note)}</textarea></div>
+${stage('i','سطح اولیه (قبل از عملیات)')}${stage('f','سطح نهایی (بعد از عملیات)')}
+<div class="box"><h2>حجم</h2><div class="g2"><div><label>حجم محاسبه‌شده (m³)</label><input data-f="vol" inputmode="decimal" dir="ltr" style="text-align:left" placeholder="مثلاً 12500" value="${esc(j.vol??'')}"></div>
+<div><label>نمایش دو سطح</label><button class="btnR big" data-a="view" data-st="b" style="width:100%">🧊 نمایش دو سطح</button></div></div>
+<div class="lg"><span class="sw" style="background:#38bdf8"></span>سطح اولیه<span class="sw" style="background:#f5a524"></span>سطح نهایی</div></div>
+<div class="actbar">
+<button class="act save" data-a="savejob"><span class="ai">💾</span><span class="al">ثبت و ذخیره</span></button>
+<button class="act" data-a="dlall"><span class="ai">⬇</span><span class="al">دانلود</span></button>
+<button class="act" data-a="report"><span class="ai">📄</span><span class="al">Report</span></button>
+<button class="act dgr" data-a="del"><span class="ai">🗑</span><span class="al">حذف</span></button>
+<span class="m" id="dlmsg"></span>
+</div>`;
+}
+
+/* ---------- نمایشگر سه‌بعدی ---------- */
+const VW={yaw:-.6,pitch:.9,zoom:1,spin:false},VC={i:'#38bdf8',f:'#f5a524'};
+function openView(st){$('vi').checked=st!=='f';$('vf').checked=st!=='i';VW.yaw=-.6;VW.pitch=.9;VW.zoom=1;$('vw').hidden=false;drawView()}
+function drawView(){
+  const j=J();if(!j||$('vw').hidden)return;
+  const cv=$('vc'),r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;
+  cv.width=r.width*dp;cv.height=r.height*dp;
+  const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.font='12px Tahoma, Arial';
+  const on=['i','f'].filter(k=>$('v'+k).checked),po=$('vp').checked,lo=$('vl').checked;
+  let a=1e99,b=-1e99,c=1e99,e=-1e99,zl=1e99,zh=-1e99,n=0;
+  const see=p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1]);zl=Math.min(zl,p[2]);zh=Math.max(zh,p[2]);n++};
+  on.forEach(k=>{j.s[k].pts.forEach(see);j.s[k].lines.forEach(l=>l.forEach(see))});
+  $('vinfo').innerHTML=n?`<span style="color:#38bdf8">◼ سطح اولیه</span> — <span style="color:#f5a524">◼ سطح نهایی</span> — ${esc(j.title||'')} — Z از ${fmt(zl)} تا ${fmt(zh)} — بکشید تا بچرخد؛ با چرخ ماوس بزرگ‌نمایی کنید.`:'';
+  if(!n){x.fillStyle='#98a89f';x.fillText('داده‌ای برای نمایش نیست. فایل برداشتی بارگذاری کنید.',20,30);return}
+  const ze=parseFloat($('vz').value)||1,cx=(a+b)/2,cy=(c+e)/2,cz=(zl+zh)/2,ext=Math.max(b-a,e-c,(zh-zl)*ze,1e-9),k=Math.min(r.width,r.height)*0.6/ext*VW.zoom;
+  const cs=Math.cos(VW.yaw),sn=Math.sin(VW.yaw),cp=Math.cos(VW.pitch),sq=Math.sin(VW.pitch);
+  const P=p=>{const u=p[0]-cx,v=p[1]-cy,w=(p[2]-cz)*ze,X=u*cs-v*sn,Y=u*sn+v*cs;return[r.width/2+X*k,r.height/2-(Y*sq+w*cp)*k]};
+  x.strokeStyle='#3a4b43';x.lineWidth=1;x.beginPath();
+  [[a,c],[b,c],[b,e],[a,e]].map(q=>P([q[0],q[1],zl])).forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));
+  x.closePath();x.stroke();
+  x.strokeStyle='#1c3d4b';
+  for(let q=1;q<6;q++){const t=q/6;[[a+(b-a)*t,c,a+(b-a)*t,e],[a,c+(e-c)*t,b,c+(e-c)*t]].forEach(g=>{const p1=P([g[0],g[1],zl]),p2=P([g[2],g[3],zl]);x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke()})}
+  x.lineWidth=1.4;
+  on.forEach(kk=>{
+    x.strokeStyle=x.fillStyle=VC[kk];
+    if(lo){x.beginPath();j.s[kk].lines.forEach(l=>{l.forEach((p,i)=>{const q=P(p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])})});x.stroke()}
+    if(po)j.s[kk].pts.forEach(p=>{const q=P(p);x.beginPath();x.arc(q[0],q[1],2.6,0,6.3);x.fill()});
+  });
+}
+function spinLoop(){if(!VW.spin||$('vw').hidden)return;VW.yaw+=0.008;drawView();requestAnimationFrame(spinLoop)}
+(function(){
+  const cv=$('vc'),ptr={};
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr[e.pointerId]={x:e.clientX,y:e.clientY}});
+  cv.addEventListener('pointermove',e=>{const o=ptr[e.pointerId];if(!o)return;VW.yaw+=(e.clientX-o.x)*0.01;VW.pitch=Math.min(1.5708,Math.max(0.05,VW.pitch+(e.clientY-o.y)*0.01));o.x=e.clientX;o.y=e.clientY;drawView()});
+  const up=e=>{delete ptr[e.pointerId]};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();VW.zoom=Math.min(30,Math.max(0.2,VW.zoom*(e.deltaY<0?1.1:0.9)));drawView()},{passive:false});
+  window.addEventListener('resize',drawView);
+})();
+
+/* ---------- zip (بدون کتابخانه) ---------- */
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let r=0xFFFFFFFF;for(let i=0;i<u.length;i++)r=crcT[(r^u[i])&255]^(r>>>8);return(r^0xFFFFFFFF)>>>0};
+async function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cd=[],d=new Date();let off=0;
+  const dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm2=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const f of files){
+    const nb=enc.encode(f.name),u=new Uint8Array(await f.blob.arrayBuffer()),c=crc32(u),n=u.length;
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm2,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nb.length,true);
+    parts.push(h.buffer,nb,f.blob);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(12,tm2,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,n,true);e.setUint32(24,n,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+    cd.push(e.buffer,nb);off+=30+nb.length+n;
+  }
+  const cs=cd.reduce((a,p)=>a+p.byteLength,0),z=new DataView(new ArrayBuffer(22));
+  z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+  return new Blob([...parts,...cd,z.buffer],{type:'application/zip'});
+}
+function infoText(j){
+  const sf=k=>{const s=j.s[k],ms=j.media.filter(m=>m.k===k&&m.role!=='pts');return `تاریخ برداشت: ${s.date||'-'}\r\nفایل برداشتی: ${s.file||'-'}\r\nتعداد نقطه: ${s.pts.length} — تعداد خط: ${s.lines.length}\r\nتعداد عکس و فیلم: ${ms.length}`};
+  return ['اطلاعات پاشنه‌ی برداشتی','',`معدن: ${S.mine}`,`نام پاشنه: ${j.title}`,`نوع پاشنه: ${KN[j.kind]}`,`نوع عملیات: ${j.op||'-'}`,`تاریخ: ${j.y}/${j.mi+1}/${j.d||1}`,`پله: ${j.place}`,`پیمانکار: ${j.client}`,`توضیحات: ${j.note}`,'',
+    '--- سطح اولیه ---',sf('i'),'','--- سطح نهایی ---',sf('f'),'',
+    '--- حجم ---',`حجم محاسبه‌شده: ${j.vol?j.vol+' m3':'ثبت نشده'}`].join('\r\n');
+}
+async function dlAll(){
+  const j=J(),m0=$('dlmsg'),files=[],used=new Set(),root=safe(j.title||'پاشنه');
+  m0.textContent='در حال ساخت فایل…';
+  try{
+    for(const m of j.media){
+      if(m.role==='pts'){} // فایل نقاط هم در پوشه‌ی سطح می‌آید
+      const b=await tx('media','readonly',o=>o.get(m.id));if(!b)continue;
+      const dir=m.k==='i'?'سطح_اولیه':'سطح_نهایی';let n=m.name,i=1;
+      while(used.has(dir+'/'+n))n=(++i)+'_'+m.name;used.add(dir+'/'+n);files.push({name:root+'/'+dir+'/'+n,blob:b});
+    }
+    files.unshift({name:root+'/اطلاعات_پاشنه.txt',blob:new Blob(['\ufeff'+infoText(j)],{type:'text/plain'})});
+    const z=await makeZip(files),a=document.createElement('a');
+    a.href=URL.createObjectURL(z);a.download=`${root}_${j.y}-${String(j.mi+1).padStart(2,'0')}-${String(j.d||1).padStart(2,'0')}.zip`;a.click();
+    m0.textContent='فایل zip ساخته شد ('+files.length+' فایل).';
+  }catch(e){m0.textContent='خطا: '+e.message}
+}
+
+/* ---------- گزارش (Report) ---------- */
+function buildReport(){
+  const j=J();
+  const row=(a,b)=>`<tr><th>${a}</th><td>${esc(b||'—')}</td></tr>`;
+  const st=k=>{
+    const s=j.s[k],ap=allPts(s),ms=j.media.filter(m=>m.k===k&&m.role!=='pts'&&m.type.startsWith('image'));
+    return `<table><tr><th>تاریخ برداشت</th><th>تعداد نقطه</th><th>تعداد خط</th><th>تراز (Z)</th><th>فایل‌ها</th></tr>
+<tr><td>${esc(s.date||'—')}</td><td>${fmt(s.pts.length)}</td><td>${fmt(s.lines.length)}</td><td dir="ltr">${ap.length?rng(ap):'—'}</td><td>${esc(s.file||'—')}</td></tr></table>
+${ms.length?`<div class="ph">${ms.slice(0,6).map(m=>`<img src="${U[m.id]}" alt="${esc(m.name)}">`).join('')}</div>`:''}`;
+  };
+  const photos=j.media.filter(m=>m.role!=='pts'&&m.type.startsWith('image'));
+  const vids=j.media.filter(m=>m.role!=='pts'&&m.type.startsWith('video'));
+  $('repbody').innerHTML=`
+<div class="hd"><div><h1>گزارش برداشت و حجم پاشنه</h1><p class="sub">${esc(S.mine)} — نقشه‌برداری معدن سریدون</p></div>
+<div style="text-align:left;font-size:.85rem;color:#5d6b63" dir="ltr">${today()}</div></div>
+<table>${row('نام / شماره‌ی پاشنه',j.title)}${row('نوع پاشنه',KN[j.kind])}${row('نوع عملیات',j.op)}${row('تاریخ',`${j.y}/${j.mi+1}/${j.d||1}`)}${row('پله',j.place)}${row('پیمانکار',j.client)}${row('توضیحات',j.note)}${row('حجم محاسبه‌شده',volNum(j)!=null?fmt(volNum(j))+' متر مکعب':'ثبت نشده')}</table>
+<h3 style="margin:16px 0 4px;color:#0b2a3a;font-size:1rem">سطح اولیه (قبل از عملیات)</h3>${st('i')}
+<h3 style="margin:16px 0 4px;color:#0b2a3a;font-size:1rem">سطح نهایی (بعد از عملیات)</h3>${st('f')}
+<p class="sub" style="margin-top:14px">تعداد عکس: ${photos.length} — تعداد فیلم: ${vids.length} — مجموع فایل‌های پیوست: ${cnt(j)}</p>
+<div class="sg"><div>امضای نقشه‌بردار</div><div>تأیید ناظر</div><div>تأیید کارفرما</div></div>`;
+  $('rep').hidden=false;$('rep').scrollTop=0;
+}
+async function putMedia(j,k,f,role){
+  const id=Math.random().toString(36).slice(2)+Date.now().toString(36),m={id,k,name:f.name,type:f.type||(role?'text/plain':'image/jpeg'),role};
+  await tx('media','readwrite',s=>s.put(f,id));U[id]=URL.createObjectURL(f);j.media.push(m);return m;
+}
+async function rmMedia(j,m){
+  if(!m)return;j.media=j.media.filter(x=>x!==m);URL.revokeObjectURL(U[m.id]);delete U[m.id];
+  tx('media','readwrite',s=>s.delete(m.id)).catch(()=>{});
+  if(DIR&&j.dir)try{await(await dirOf(j,m.k)).removeEntry(fileOf(m))}catch(e){}
+}
+async function addMedia(k,files){
+  const j=J();for(const f of files){try{await putMedia(j,k,f)}catch(e){alert('ذخیره‌ی '+f.name+' ممکن نشد')}}
+  save();render();
+}
+async function addPts(k,f){
+  const buf=await f.arrayBuffer();let t;
+  try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1256').decode(buf)}
+  const isD=/\.dxf$/i.test(f.name)||/^\s*0\s*\r?\n\s*SECTION/im.test(t);
+  const r=isD?parseDxf(t):parsePts(t),j=J();
+  if(!r.pts.length&&!r.lines.length){alert(isD?'در فایل DXF نقطه یا خطی (POINT, LINE, POLYLINE) پیدا نشد. فقط DXF متنی (ASCII) پشتیبانی می‌شود.':'نقطه‌ی معتبری در فایل پیدا نشد. ستون‌ها باید X Y Z باشند.');return}
+  rmMedia(j,j.media.find(m=>m.k===k&&m.role==='pts'));
+  await putMedia(j,k,f,'pts');
+  j.s[k]={date:j.s[k].date||today(),file:f.name,pts:r.pts,lines:r.lines||[],bad:r.bad||0};
+  save();render();
+}
+const fileOf=m=>m.file||(m.id+'_'+safe(m.name));
+async function dirOf(j,k){let d=DIR;for(const p of j.dir.split('/'))d=await d.getDirectoryHandle(p,{create:true});return k?d.getDirectoryHandle(k==='i'?'initial':'final',{create:true}):d}
+const wr=async(d,n,b)=>{const w=await(await d.getFileHandle(n,{create:true})).createWritable();await w.write(b);await w.close()};
+function setSt(t){ST=t;const e=$('st');if(e)e.textContent=t}
+
+/* ---------- پوشه‌ی دیسک (File System Access API، فقط Chrome/Edge) ---------- */
+const syncJob=j=>{sy=sy.then(async()=>{
+  if(!DIR||!j)return;
+  if(j.op==='Heel')j.op='Bench Heel';
+  try{
+    if(await DIR.queryPermission({mode:'readwrite'})!=='granted'){setSt('برای ذخیره در پوشه «تغییر پوشه» را بزنید');return}
+    j.dir=j.dir||`${j.kind==='b'?'انفجاری':'غیرانفجاری'}/${j.y}-${String(j.mi+1).padStart(2,'0')}_${MN[j.mi]}/${String(j.d||1).padStart(2,'0')}_${safe(j.title||'پاشنه')}_${j.id}`;
+    for(const m of j.media)if(!m.synced){const b=await tx('media','readonly',o=>o.get(m.id));if(b){await wr(await dirOf(j,m.k),fileOf(m),b);m.synced=true}}
+    await wr(await dirOf(j),'job.json',new Blob([JSON.stringify(j)],{type:'application/json'}));
+    setSt('ذخیره در پوشه: '+DIR.name+' — '+new Date().toLocaleTimeString('en-GB'));
+  }catch(e){setSt('خطا در نوشتن پوشه: '+e.message)}
+})};
+async function dirAct(){
+  if(!window.showDirectoryPicker){alert('این قابلیت فقط در Chrome یا Edge روی کامپیوتر کار می‌کند.');return}
+  try{
+    DIR=await showDirectoryPicker({mode:'readwrite'});
+    await tx('kv','readwrite',o=>o.put(DIR,'dir'));setSt('متصل به پوشه: '+DIR.name);
+    S.jobs.forEach(j=>{j.media.forEach(m=>m.synced=false);syncJob(j)});render();
+  }catch(e){if(e.name!=='AbortError')setSt('خطا: '+e.message)}
+}
+async function restore(){
+  if(!DIR||await DIR.queryPermission({mode:'readwrite'})!=='granted'){alert('ابتدا پوشه‌ی دیسک را انتخاب کنید.');return}
+  let n=0;setSt('در حال بازیابی…');
+  async function walk(d,path){
+    let jf=null;try{jf=await(await d.getFileHandle('job.json')).getFile()}catch(e){}
+    if(jf){
+      let j;try{j=JSON.parse(await jf.text())}catch(e){return}
+      if(!j.id||S.jobs.some(x=>x.id===j.id))return;
+      if(j.op==='Heel')j.op='Bench Heel';
+      j.dir=path;
+      for(const m of (j.media||[]).slice()){
+        try{const f=await(await(await d.getDirectoryHandle(m.k==='i'?'initial':'final')).getFileHandle(fileOf(m))).getFile();await tx('media','readwrite',o=>o.put(f,m.id));m.synced=true}
+        catch(e){j.media=j.media.filter(x=>x!==m)}
+      }
+      S.jobs.push(j);n++;return;
+    }
+    for await(const[,h]of d.entries())if(h.kind==='directory')await walk(h,path?path+'/'+h.name:h.name);
+  }
+  try{await walk(DIR,'')}catch(e){setSt('خطا در بازیابی: '+e.message);return}
+  S.cur=null;await save();setSt(n+' پاشنه از پوشه بازیابی شد.');render();
+}
+
+/* ---------- عملیات ---------- */
+function newJob(){
+  const t=jal(),N=S.nav||{},y=N.y!=null?N.y:t.year,mi=N.mi!=null?N.mi:t.month-1;
+  return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:'',op:S.op||'Boulder',kind:N.k||'b',y,mi,d:t.day,client:'',place:'',note:'',vol:'',
+    s:{i:{date:'',file:'',pts:[],lines:[]},f:{date:'',file:'',pts:[],lines:[]}},media:[]};
+}
+async function openJob(id){
+  S.cur=id;const j=J();S.nav={k:j.kind,y:j.y,mi:j.mi};
+  for(const m of j.media.slice())if(!U[m.id]){
+    try{const b=await tx('media','readonly',s=>s.get(m.id));if(b)U[m.id]=URL.createObjectURL(b);else j.media=j.media.filter(x=>x!==m)}catch(e){}
+  }
+  save();render();
+}
+/* موج دایره‌ای هنگام کلیک یا لمس روی کاشی‌ها و دکمه‌ها */
+function ring(x,y){
+  [0,.14].forEach(d=>{
+    const r=document.createElement('span');r.className='wring';
+    r.style.left=x+'px';r.style.top=y+'px';r.style.animationDelay=d+'s';
+    document.body.appendChild(r);setTimeout(()=>r.remove(),1100);
+  });
+}
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('.it,.job,.addb,button'))ring(e.clientX,e.clientY);
+},true);
+
+/* ---------- رویدادها ---------- */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,d=b.dataset,j=J(),st=d.st;
+  if(a==='new'){const n=newJob();S.jobs.unshift(n);openJob(n.id)}
+  else if(a==='open')openJob(d.id);
+  else if(a==='go'){S.cur=null;S.nav={k:d.k||null,y:d.y!==undefined?+d.y:null,mi:d.m!==undefined?+d.m:null};save();render()}
+  else if(a==='addy'||a==='addm'){
+    const N=S.nav||{},y=a==='addy'?+$('ny').value:N.y;if(!y)return;
+    const mi=a==='addm'?+$('nm').value:null;
+    const f=`${N.k}|${y}|${mi==null?'':mi}`;S.fold=S.fold||[];if(!S.fold.includes(f))S.fold.push(f);
+    S.nav={k:N.k,y,mi};save();render();
+  }
+  else if(a==='pts')$('pf-'+st).click();
+  else if(a==='med')$('mf-'+st).click();
+  else if(a==='rm'){await rmMedia(j,j.media.find(m=>m.id===d.id));save();render()}
+  else if(a==='savejob'){
+    const el=document.querySelector('.act.save'),msg=$('dlmsg');
+    try{await save();await sy}
+    catch(e){if(msg)msg.textContent='خطا در ذخیره: '+e.message;return}
+    if(el){el.classList.add('ok');setTimeout(()=>el.classList.remove('ok'),1300)}
+    if(msg)msg.textContent='ثبت و ذخیره شد ✓';
+  }
+  else if(a==='dlall')dlAll();
+  else if(a==='report')buildReport();
+  else if(a==='repclose')$('rep').hidden=true;
+  else if(a==='repprint')window.print();
+  else if(a==='view')openView(st);
+  else if(a==='vtop'){VW.pitch=1.5708;VW.yaw=0;drawView()}
+  else if(a==='v3d'){VW.pitch=.9;VW.yaw=-.6;VW.zoom=1;drawView()}
+  else if(a==='vspin'){VW.spin=!VW.spin;if(VW.spin)spinLoop()}
+  else if(a==='vclose'){VW.spin=false;$('vw').hidden=true}
+  else if(a==='del'&&confirm('این پاشنه و همه‌ی عکس و فیلم‌هایش از برنامه حذف شود؟ (پوشه‌ی روی دیسک پاک نمی‌شود)')){
+    j.media.forEach(m=>tx('media','readwrite',s=>s.delete(m.id)).catch(()=>{}));
+    S.jobs=S.jobs.filter(x=>x!==j);S.cur=null;save();render();
+  }
+  else if(a==='dir')dirAct();
+  else if(a==='sync'){S.jobs.forEach(x=>{x.media.forEach(m=>m.synced=false);syncJob(x)});setSt('در حال همگام‌سازی…')}
+  else if(a==='rest')restore();
+});
+document.addEventListener('change',e=>{
+  const t=e.target,f=t.files&&t.files[0];if(!f)return;
+  if(t.id.startsWith('pf-'))addPts(t.id.slice(3),f);
+  else if(t.id.startsWith('mf-'))addMedia(t.id.slice(3),[...t.files]);
+  t.value='';
+});
+document.addEventListener('input',e=>{
+  const t=e.target,j=J(),d=t.dataset;
+  if(t.closest&&t.closest('#vw')){drawView();return}
+  if(d.f&&j){
+    j[d.f]=['y','mi','d'].includes(d.f)?(parseFloat(t.value)||0):t.value;
+    if(['mi','y','kind'].includes(d.f))S.nav={k:j.kind,y:j.y,mi:j.mi};
+    if(['title','kind','mi','y','d'].includes(d.f))side();
+  }
+  else if(d.d&&j)j.s[d.d].date=t.value;
+  else if(d.g){S[d.g]=t.value}
+  sv();
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.g==='op'){S.op=e.target.value;document.querySelectorAll('[data-g="op"]').forEach(x=>x.value=S.op);sv()}
+});
+
+/* ---------- شروع ---------- */
+(async()=>{
+  try{
+    DB=await idb();
+    const s=await tx('kv','readonly',o=>o.get('state'));if(s)S=Object.assign(S,s);
+    DIR=await tx('kv','readonly',o=>o.get('dir')).catch(()=>null)||null;
+    if(DIR)ST=(await DIR.queryPermission({mode:'readwrite'}))==='granted'?'متصل به پوشه: '+DIR.name:'برای ادامه‌ی ذخیره در پوشه «تغییر پوشه» را بزنید';
+  }catch(e){warnBox()}
+  if(fixOps())await save();
+  if(S.cur&&J())openJob(S.cur);else render();
+})();
+</script>
+</body>
+</html>
